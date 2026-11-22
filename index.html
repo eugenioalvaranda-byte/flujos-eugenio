@@ -750,7 +750,7 @@ body { padding-bottom: 150px; }
 <div id="page-dash" class="page active">
   <!-- Mobile topbar (oculto en desktop) -->
   <div class="topbar r-top">
-    <div class="r-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.9 ⟳</span></div>
+    <div class="r-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.9.1 ⟳</span></div>
     <div style="display:flex;align-items:center;gap:8px;">
       <button class="icon-btn" id="privacy-btn" data-icon="1" onclick="togglePrivacy()" aria-label="Ocultar montos"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></button>
       <div class="user-toggle">
@@ -761,7 +761,7 @@ body { padding-bottom: 150px; }
   </div>
 
   <div class="dash-left-col r-wrap">
-    <div class="dash-desktop-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.9 ⟳</span></div>
+    <div class="dash-desktop-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.9.1 ⟳</span></div>
 
     <div class="r-tools">
       <div class="filter-toggle-btn" id="dash-adv-btn" onclick="toggleDashFilters()">Filtros</div>
@@ -1238,7 +1238,7 @@ body { padding-bottom: 150px; }
       </div>
       <div style="display:flex;justify-content:space-between;padding:8px 0;">
         <span style="font-size:13px;color:var(--text2);">Versión</span>
-        <span style="font-size:13px;font-weight:700;">Flujos v4.9</span>
+        <span style="font-size:13px;font-weight:700;">Flujos v4.9.1</span>
       </div>
     </div>
 
@@ -2792,6 +2792,19 @@ function eliminarRegistro() {
   enviarOps(ids.length === 2 ? 'Transferencia eliminada ✓ (2 registros)' : 'Registro eliminado ✓', 'error');
 }
 
+// WALLET DETAIL — tap en cartera desde dashboard
+function openWalletDetail(cartera) {
+  // Preconfigurar filtro de lista con esa cartera y navegar
+  listFilters = { cartera };
+  document.getElementById('filt-cartera').value = cartera;
+  // Abrir panel de filtros para que sea visible
+  listAdvOpen = true;
+  document.getElementById('list-adv-filters').classList.add('show');
+  document.getElementById('list-adv-btn').classList.add('active');
+  showPage('list');
+}
+
+// STORAGE
 function loadRecords() {
   try { allRecords = JSON.parse(localStorage.getItem('flujos_records') || '[]'); } catch(e) { allRecords = []; }
   // Programados: se pintan desde el espejo local para que la pantalla no

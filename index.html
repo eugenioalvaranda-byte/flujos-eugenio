@@ -262,6 +262,29 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.5); }
 .modal-btn.delete { background: var(--red-dim); color: var(--red); border: 0.5px solid var(--red-border); }
 .modal-btn.cancel { background: var(--bg3); color: var(--text2); }
 
+/* ★ v4.10 — POR REVISAR (compras que llegaron por correo) */
+.pr-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 16px; cursor: pointer; background: var(--blue-dim); border: 0.5px solid var(--blue-border); border-radius: var(--radius); }
+.pr-card:active { opacity: 0.8; }
+.pr-ico { font-size: 20px; line-height: 1; }
+.pr-txt { flex: 1; min-width: 0; }
+.pr-t { font-weight: 700; font-size: 14px; color: var(--text); }
+.pr-s { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.pr-n { min-width: 26px; height: 26px; padding: 0 8px; border-radius: 13px; background: var(--blue); color: #000; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.pr-modal { max-height: 88vh; overflow-y: auto; }
+.pr-help { font-size: 12px; color: var(--text2); margin: -8px 0 14px; }
+.pr-item { background: var(--bg3); border: 0.5px solid var(--border2); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 12px; transition: opacity 0.2s; }
+.pr-item.pr-enviando { opacity: 0.45; pointer-events: none; }
+.pr-row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pr-com { font-weight: 700; font-size: 14px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-monto { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--red); white-space: nowrap; }
+.pr-meta { font-size: 12px; color: var(--text3); margin: 3px 0 10px; }
+.pr-aviso { font-size: 12px; color: #ffb547; background: rgba(255,181,71,0.10); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+.pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.pr-grid .field-input, .pr-item .field-input { padding: 11px 12px; font-size: 13px; }
+.pr-btns { display: flex; gap: 8px; margin-top: 12px; }
+.pr-btns .modal-btn { padding: 12px; }
+.pr-vacio { text-align: center; color: var(--text3); padding: 24px 0; }
+
 /* DATE PICKER MODAL */
 .datepick-overlay { position: fixed; inset: 0; z-index: 150; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: none; align-items: flex-end; }
 .datepick-overlay.show { display: flex; }
@@ -750,7 +773,7 @@ body { padding-bottom: 150px; }
 <div id="page-dash" class="page active">
   <!-- Mobile topbar (oculto en desktop) -->
   <div class="topbar r-top">
-    <div class="r-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.9.1 ⟳</span></div>
+    <div class="r-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.10 ⟳</span></div>
     <div style="display:flex;align-items:center;gap:8px;">
       <button class="icon-btn" id="privacy-btn" data-icon="1" onclick="togglePrivacy()" aria-label="Ocultar montos"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></button>
       <div class="user-toggle">
@@ -761,7 +784,7 @@ body { padding-bottom: 150px; }
   </div>
 
   <div class="dash-left-col r-wrap">
-    <div class="dash-desktop-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.9.1 ⟳</span></div>
+    <div class="dash-desktop-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.10 ⟳</span></div>
 
     <div class="r-tools">
       <div class="filter-toggle-btn" id="dash-adv-btn" onclick="toggleDashFilters()">Filtros</div>
@@ -777,6 +800,13 @@ body { padding-bottom: 150px; }
         <div class="adv-btn clear" onclick="clearDashFilters()">Limpiar</div>
         <div class="adv-btn apply" onclick="applyDashFilters()">Aplicar</div>
       </div>
+    </div>
+
+    <!-- ★ v4.10: compras de tus correos que esperan tu visto bueno -->
+    <div class="pr-card" id="pr-card" style="display:none;" onclick="abrirPorRevisar()">
+      <div class="pr-ico">📥</div>
+      <div class="pr-txt"><div class="pr-t" id="pr-card-t">Por revisar</div><div class="pr-s">Compras de tus correos que esperan tu visto bueno</div></div>
+      <div class="pr-n" id="pr-card-n">0</div>
     </div>
 
     <div class="r-tiles">
@@ -1238,7 +1268,7 @@ body { padding-bottom: 150px; }
       </div>
       <div style="display:flex;justify-content:space-between;padding:8px 0;">
         <span style="font-size:13px;color:var(--text2);">Versión</span>
-        <span style="font-size:13px;font-weight:700;">Flujos v4.9.1</span>
+        <span style="font-size:13px;font-weight:700;">Flujos v4.10</span>
       </div>
     </div>
 
@@ -1358,6 +1388,17 @@ body { padding-bottom: 150px; }
 
 <div class="toast" id="toast"></div>
 
+<!-- ★ v4.10: POR REVISAR -->
+<div class="modal-overlay" id="pr-modal" onclick="if(event.target===this)cerrarPorRevisar()">
+  <div class="modal pr-modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Por revisar</div>
+    <div class="pr-help">Llegaron por correo y esperan tu visto bueno. Ajusta lo que haga falta y elige Registrar o Descartar.</div>
+    <div id="pr-lista"></div>
+    <div class="modal-actions"><div class="modal-btn cancel" onclick="cerrarPorRevisar()">Cerrar</div></div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyOVj4HuMjDbCpRWaiTXI5ZsnDM2RuPL9RSGtG8V4628eV0IQSis6FPQ6wNKE52L_GriQ/exec';
@@ -1422,6 +1463,7 @@ document.addEventListener('DOMContentLoaded', () => {
   CARTERAS.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; mc.appendChild(o); });
 
   renderChipsCartera(); renderChipsCategoria(); loadRecords();
+  pintarAvisoPorRevisar();   // ★ v4.10: con lo último que se supo, mientras llega el sync
   // ★ v4.5: al arrancar ya no se ejecuta nada desde aquí. Solo se suben a
   //   la sala de espera del Sheet los programados que todavía estuvieran
   //   atrapados en el localStorage de este dispositivo.
@@ -2863,6 +2905,7 @@ function cargarSnapshotInicial() {
         metasConfig = data.metas;
         localStorage.setItem('flujos_metas', JSON.stringify(metasConfig));
       }
+      aplicarPorRevisar(data);   // ★ v4.10
 
       // Deudas desde el Sheet (v3.3: fuente de verdad multi-dispositivo)
       if (Array.isArray(data.deudas)) {
@@ -3277,6 +3320,8 @@ function autoSync(forzarCompleto) {
         try { localStorage.setItem('flujos_metas', JSON.stringify(metasConfig)); } catch (e) {}
       }
 
+      aplicarPorRevisar(data);   // ★ v4.10: viene en cada sync, completo o incremental
+
       const incremental = data.modo === 'incremental';
       const recibidos = expandirCompacto(data).map(parseSheetRow).filter(r => r.fecha && r.cartera && r.id);
 
@@ -3431,6 +3476,128 @@ function formatSheetDate(val) {
   if (val instanceof Date) return val.toISOString().split('T')[0];
   return s.substring(0, 10);
 }
+// ══════════════════════════════════════════
+// ★ v4.10 — POR REVISAR
+// Compras que llegaron por correo (avisos de Banamex) y que el lector
+// del Apps Script no registró solo. Viven en la hoja POR_REVISAR, que
+// REAL / PROYECCIÓN / ALERTA no ven. El servidor manda la lista en cada
+// sync ("porRevisar") y la acción 'resolverPorRevisar' registra o descarta.
+// ══════════════════════════════════════════
+let porRevisarLista = (() => { try { return JSON.parse(localStorage.getItem('flujos_por_revisar') || '[]'); } catch (e) { return []; } })();
+let prVista = [];        // la lista tal como se pintó en la ventana
+let prOcupado = false;
+
+function aplicarPorRevisar(data) {
+  if (!data || !Array.isArray(data.porRevisar)) return;
+  porRevisarLista = data.porRevisar;
+  try { localStorage.setItem('flujos_por_revisar', JSON.stringify(porRevisarLista)); } catch (e) {}
+  pintarAvisoPorRevisar();
+}
+
+function pintarAvisoPorRevisar() {
+  const card = document.getElementById('pr-card');
+  if (!card) return;
+  const n = porRevisarLista.length;
+  card.style.display = n ? '' : 'none';
+  document.getElementById('pr-card-n').textContent = n;
+  document.getElementById('pr-card-t').textContent = n === 1 ? '1 compra por revisar' : n + ' compras por revisar';
+}
+
+function abrirPorRevisar() {
+  pintarListaPorRevisar();
+  document.getElementById('pr-modal').classList.add('show');
+}
+function cerrarPorRevisar() { document.getElementById('pr-modal').classList.remove('show'); }
+
+function fechaCortaPR(f) {
+  const p = String(f || '').split('-');
+  if (p.length !== 3) return String(f || '');
+  const M = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  return parseInt(p[2], 10) + ' ' + (M[parseInt(p[1], 10) - 1] || '');
+}
+
+function opcionesPR(lista, actual, etiqueta) {
+  const items = (!actual || lista.includes(actual)) ? lista : [actual].concat(lista);
+  return '<option value="">Elige…</option>' + items.map(c =>
+    '<option value="' + escAttr(c) + '"' + (c === actual ? ' selected' : '') + '>' + escAttr(etiqueta ? etiqueta(c) : c) + '</option>').join('');
+}
+
+function pintarListaPorRevisar() {
+  prVista = porRevisarLista.slice();
+  const cont = document.getElementById('pr-lista');
+  if (!prVista.length) { cont.innerHTML = '<div class="pr-vacio">No hay nada por revisar ✓</div>'; return; }
+  cont.innerHTML = prVista.map((x, i) => {
+    const origen = x.origen === 'UBER' ? 'recibo de Uber' : 'aviso de Banamex';
+    return '<div class="pr-item" id="pr-item-' + i + '">'
+      + '<div class="pr-row1"><div class="pr-com">' + escAttr(x.comercio || 'Compra') + '</div>'
+      + '<div class="pr-monto privacy-num">−$' + fmtN(Number(x.monto) || 0) + '</div></div>'
+      + '<div class="pr-meta">' + escAttr(fechaCortaPR(x.fecha)) + (x.hora ? ' · ' + escAttr(String(x.hora).slice(0, 5)) : '') + ' · ' + origen + '</div>'
+      + (x.aviso ? '<div class="pr-aviso">⚠️ ' + escAttr(x.aviso) + '</div>' : '')
+      + '<div class="pr-grid">'
+      +   '<div><div class="field-label">Cartera</div><select class="field-input" id="pr-car-' + i + '">' + opcionesPR(CARTERAS, x.cartera, nombreCartera) + '</select></div>'
+      +   '<div><div class="field-label">Categoría</div><select class="field-input" id="pr-cat-' + i + '">' + opcionesPR(CAT_GASTO, x.categoria) + '</select></div>'
+      + '</div>'
+      + '<div class="field-label">Nota</div><input class="field-input" type="text" id="pr-nota-' + i + '" value="' + escAttr(x.nota) + '" placeholder="Nota">'
+      + '<div class="pr-btns">'
+      +   '<div class="modal-btn delete" onclick="resolverPorRevisar(' + i + ',\'descartar\')">Descartar</div>'
+      +   '<div class="modal-btn save" onclick="resolverPorRevisar(' + i + ',\'registrar\')">Registrar</div>'
+      + '</div></div>';
+  }).join('');
+  if (privacyOn) setTimeout(applyPrivacyToPage, 10);
+}
+
+// Quita una compra de la ventana sin repintar las demás (no se pierde lo
+// que ya ajustaste en otras).
+function quitarItemPR(i) {
+  prVista[i] = null;
+  const el = document.getElementById('pr-item-' + i);
+  if (el) el.remove();
+  if (!prVista.some(Boolean)) {
+    document.getElementById('pr-lista').innerHTML = '<div class="pr-vacio">No hay nada por revisar ✓</div>';
+    setTimeout(cerrarPorRevisar, 700);
+  }
+}
+
+function resolverPorRevisar(i, accion) {
+  const x = prVista[i];
+  if (!x || prOcupado) return;
+  const body = { action: 'resolverPorRevisar', id: x.id, accion: accion };
+  if (accion === 'registrar') {
+    body.cartera = document.getElementById('pr-car-' + i).value;
+    body.categoria = document.getElementById('pr-cat-' + i).value;
+    body.nota = document.getElementById('pr-nota-' + i).value;
+    if (!body.cartera) { showToast('Elige la cartera', 'error'); return; }
+    if (!body.categoria) { showToast('Elige la categoría', 'error'); return; }
+  }
+  prOcupado = true;
+  const el = document.getElementById('pr-item-' + i);
+  if (el) el.classList.add('pr-enviando');
+  postJSON_(body)
+    .then(resp => {
+      if (resp && Array.isArray(resp.porRevisar)) aplicarPorRevisar({ porRevisar: resp.porRevisar });
+      if (resp && resp.ok) {
+        showToast(accion === 'registrar' ? 'Registrado ✓' : 'Descartado', accion === 'registrar' ? 'success' : '');
+        quitarItemPR(i);
+        if (accion === 'registrar') {
+          // Traer el registro nuevo en cuanto el sync esté libre.
+          const intentar = () => { if (syncBusy) { setTimeout(intentar, 1000); return; } autoSync(); };
+          setTimeout(intentar, 300);
+        }
+      } else if (resp && resp.yaNoEsta) {
+        showToast('Ya se había resuelto', '');
+        quitarItemPR(i);
+      } else {
+        showToast((resp && resp.error) || 'No se pudo, intenta de nuevo', 'error');
+        if (el) el.classList.remove('pr-enviando');
+      }
+    })
+    .catch(() => {
+      showToast('Sin conexión — intenta de nuevo', 'error');
+      if (el) el.classList.remove('pr-enviando');
+    })
+    .finally(() => { prOcupado = false; });
+}
+
 function showToast(msg, type) { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast show ' + (type || ''); setTimeout(() => { t.className = 'toast'; }, 2800); }
 // ══════════════════════════════════════════
 // ══════════════════════════════════════════

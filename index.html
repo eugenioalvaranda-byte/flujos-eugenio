@@ -773,7 +773,7 @@ body { padding-bottom: 150px; }
 <div id="page-dash" class="page active">
   <!-- Mobile topbar (oculto en desktop) -->
   <div class="topbar r-top">
-    <div class="r-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.10 ⟳</span></div>
+    <div class="r-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.10.1 ⟳</span></div>
     <div style="display:flex;align-items:center;gap:8px;">
       <button class="icon-btn" id="privacy-btn" data-icon="1" onclick="togglePrivacy()" aria-label="Ocultar montos"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></button>
       <div class="user-toggle">
@@ -784,7 +784,7 @@ body { padding-bottom: 150px; }
   </div>
 
   <div class="dash-left-col r-wrap">
-    <div class="dash-desktop-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.10 ⟳</span></div>
+    <div class="dash-desktop-title">Resumen <span class="r-ver" onclick="forzarSyncCompleto()" title="Tocar para sincronizar todo desde el Sheet" style="cursor:pointer;">v4.10.1 ⟳</span></div>
 
     <div class="r-tools">
       <div class="filter-toggle-btn" id="dash-adv-btn" onclick="toggleDashFilters()">Filtros</div>
@@ -1268,7 +1268,7 @@ body { padding-bottom: 150px; }
       </div>
       <div style="display:flex;justify-content:space-between;padding:8px 0;">
         <span style="font-size:13px;color:var(--text2);">Versión</span>
-        <span style="font-size:13px;font-weight:700;">Flujos v4.10</span>
+        <span style="font-size:13px;font-weight:700;">Flujos v4.10.1</span>
       </div>
     </div>
 
@@ -2873,6 +2873,8 @@ function loadRecords() {
     ultimoSync = localStorage.getItem('flujos_ultimo_sync') || '';
     const tot = localStorage.getItem('flujos_total_servidor');
     totalServidor = (tot !== null && tot !== '' && !isNaN(Number(tot))) ? Number(tot) : null;
+    const fv = localStorage.getItem('flujos_filas_vacias');
+    filasVacias = (fv !== null && fv !== '' && !isNaN(Number(fv))) ? Number(fv) : null;
   } catch (e) { ultimoSync = ''; }
 
   indicadorSync('actualizando');
@@ -2924,6 +2926,7 @@ function cargarSnapshotInicial() {
         //   parser escrito dos veces fue justo lo que dejó fuera los campos
         //   de transferencia. Ahora hay una sola fuente de verdad.
         const sheetRecs = expandirCompacto(data).map(parseSheetRow).filter(r => r.fecha && r.cartera);
+        filasVacias = data.rows.length - sheetRecs.length;   // ★ v4.10.1
         const sheetIds = new Set(sheetRecs.map(r => r.id));
         // ★ v4.5.1: antes conservaba CUALQUIER registro local que no viniera
         //   del Sheet — incluso los que se habían quitado de REGISTROS (p. ej.
@@ -2977,6 +2980,7 @@ function guardarEstadoSync() {
   try {
     localStorage.setItem('flujos_ultimo_sync', ultimoSync || '');
     if (typeof totalServidor === 'number') localStorage.setItem('flujos_total_servidor', String(totalServidor));
+    if (typeof filasVacias === 'number') localStorage.setItem('flujos_filas_vacias', String(filasVacias));
   } catch (e) {}
 }
 
@@ -3033,6 +3037,11 @@ let ultimoSyncOkMs = 0; // ★ v4.1: hora del último sync exitoso
 // ── Estado del sync incremental (v4) ──
 let ultimoSync = '';      // corte de reloj del servidor; '' = pedir todo
 let totalServidor = null; // filas que dice tener el servidor (detecta borrados)
+// ★ v4.10.1: el total del servidor también cuenta las filas vacías de REGISTROS
+//   (hoy 27). Como la app no las guarda, el total nunca cuadraba y cada 2 min
+//   se volvía a bajar TODO el Sheet (~830 KB, ~30 s). Se cuentan en cada
+//   descarga completa y se descuentan al comparar.
+let filasVacias = null;
 
 function parseSheetRow(r) {
   return {
@@ -3330,7 +3339,7 @@ function autoSync(forzarCompleto) {
         // lo nuestro, alguien borró algo y el incremental no puede verlo:
         // pedimos snapshot completo en la siguiente vuelta.
         const mios = allRecords.filter(r => !r._pendiente && !pendingIds.has(r.id)).length + borradosEnCola();
-        if (typeof data.total === 'number' && data.total !== mios && recibidos.length === 0 &&
+        if (typeof data.total === 'number' && data.total - (filasVacias || 0) !== mios && recibidos.length === 0 &&
             Date.now() - ultimoFullVacioMs > 120000) {
           ultimoFullVacioMs = Date.now();
           // ★ v4.1: el reintento completo se lanza en finally, ya liberado
@@ -3358,12 +3367,13 @@ function autoSync(forzarCompleto) {
         //   (así sobrevivían los duplicados movidos a PAPELERA). Ahora se
         //   compara también después de mezclar.
         const confirmados = allRecords.filter(r => !r._pendiente && !pendingIds.has(r.id)).length + borradosEnCola();
-        if (typeof data.total === 'number' && data.total !== confirmados &&
+        if (typeof data.total === 'number' && data.total - (filasVacias || 0) !== confirmados &&
             Date.now() - ultimoFullForzadoMs > 120000) {
           ultimoFullForzadoMs = Date.now();
           reintentarCompleto = true;
         }
       } else {
+        filasVacias = (Array.isArray(data.rows) ? data.rows.length : recibidos.length) - recibidos.length;   // ★ v4.10.1
         const sheetIds = new Set(recibidos.map(r => r.id));
         deletedIds.forEach(id => { if (!sheetIds.has(id)) deletedIds.delete(id); });
         pendingIds.forEach(id => { if (sheetIds.has(id)) pendingIds.delete(id); });

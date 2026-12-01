@@ -249,6 +249,53 @@ body.on-form .fab { display: none; }
 .modal { background: var(--surface); border-radius: 24px 24px 0 0; border: 0; border-top: 1px solid rgba(255,255,255,0.08); }
 .modal-btn { border-radius: 14px; min-height: 48px; padding: 0 6px; display: flex; align-items: center; justify-content: center; }
 .toast { bottom: calc(156px + env(safe-area-inset-bottom)); border-radius: 14px; background: #2A2A33; max-width: calc(100% - 40px); white-space: normal; text-align: center; }
+
+/* ═══ v3.0 — Mis cuentas, ingresos propios, Casa/Mío ═══ */
+.a-ver { cursor: pointer; }
+.amb { margin: 0 20px 14px; }
+.amb .seg-btn.active { background: rgba(244,114,182,0.18); color: #F9A8D4; }
+.mc { margin: 0 20px 22px; overflow: hidden; }
+.mc-row { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--hair); cursor: pointer; }
+.mc-row:last-child { border-bottom: 0; }
+.mc-ico { width: 38px; height: 38px; border-radius: 19px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(244,114,182,0.14); color: var(--pink); }
+.mc-main { flex: 1 1 0; min-width: 0; }
+.mc-n { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-s { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.mc-v { font-family: var(--display); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.mc-v small { display: block; font-family: var(--font); font-size: 11px; font-weight: 600; color: var(--text3); }
+.mc-v.debe { color: #FF8A8A; }
+.mc-add { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 16px; color: var(--pink); font-size: 14px; font-weight: 700; cursor: pointer; }
+.mc-add .ico { width: 18px; height: 18px; }
+.mc-empty { padding: 18px 18px 16px; }
+.mc-empty b { display: block; font-size: 15px; margin-bottom: 4px; }
+.mc-empty p { font-size: 13px; color: var(--text2); line-height: 1.45; margin-bottom: 14px; }
+.mc-aviso { padding: 10px 16px; font-size: 12px; color: #F5B942; background: rgba(245,185,66,0.08); border-bottom: 1px solid var(--hair); cursor: pointer; }
+.a-flujo { margin: 0 20px 14px; padding: 16px 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.a-flujo > div { min-width: 0; }
+.a-flujo .a-gas-v { font-size: 26px; overflow: hidden; text-overflow: ellipsis; }
+.a-flujo .ing { color: var(--green); }
+.a-flujo .a-pills { grid-column: 1 / -1; margin-top: 2px; }
+.a-flujo-s { font-size: 12px; color: var(--text3); margin-top: 4px; }
+.cat-bar.ing i { background: var(--green); }
+.chip-grp { flex-basis: 100%; font-size: 12px; color: var(--text3); font-weight: 600; margin: 4px 2px 0; }
+.chip-grp:first-child { margin-top: 0; }
+.chip.nueva { color: var(--pink); border-style: dashed; border-color: var(--pink-border); background: none; }
+.f-hint { font-size: 13px; color: var(--text2); background: var(--surface); border-radius: 14px; padding: 12px 14px; line-height: 1.45; }
+.f-hint button { margin-top: 10px; }
+.tag-mio { display: inline-block; font-size: 10px; font-weight: 700; color: #F9A8D4; background: rgba(244,114,182,0.14); border-radius: 6px; padding: 2px 6px; flex-shrink: 0; }
+.m-seg { display: flex; gap: 4px; background: var(--bg3); border-radius: 12px; padding: 4px; }
+.m-seg button { flex: 1 1 0; min-height: 40px; border: 0; border-radius: 9px; background: none; color: var(--text2); font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; }
+.m-seg button.active { background: #2A2A33; color: var(--text); }
+.m-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.m-nota { font-size: 12px; color: var(--text3); margin-top: 6px; line-height: 1.4; }
+.m-check { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text2); cursor: pointer; }
+.m-check input { width: 20px; height: 20px; accent-color: var(--pink); }
+.modal { max-height: 92dvh; overflow-y: auto; }
+.conn-ok { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(0,224,150,0.10); color: var(--green); font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.conn-pasos { font-size: 13px; color: var(--text2); line-height: 1.5; margin-bottom: 14px; }
+.conn-pasos b { color: var(--text); }
+textarea.field-input { font-size: 13px; min-height: 84px; resize: none; }
+
 </style>
 </head>
 <body>
@@ -257,13 +304,23 @@ body.on-form .fab { display: none; }
 <div id="page-dash" class="page active">
   <div class="a-top">
     <div class="a-hello">Hola, Andrea</div>
-    <div class="a-ver">v2.0 <span id="cola-badge"></span></div>
+    <div class="a-ver" id="a-ver" onclick="forzarSyncCompleto()" title="Toca para bajar todo de nuevo">v3.0 <span id="cola-badge"></span></div>
   </div>
 
   <div class="card a-hero">
     <div class="a-hero-l"><span class="a-hero-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14h.01"/></svg></span>Tu efectivo</div>
     <div class="a-hero-v" id="a-saldo">—</div>
     <div class="a-hero-s">Saldo de EFECTIVO ANDREA al día de hoy</div>
+  </div>
+
+  <!-- ★ v3.0: sus cuentas propias (viven en su Sheet, no en el de Eugenio) -->
+  <div class="sec-h"><h2>Mis cuentas</h2><span id="mc-total"></span></div>
+  <div class="card mc" id="mis-cuentas"></div>
+
+  <div class="seg amb" id="amb-dash" role="tablist" aria-label="Qué ver">
+    <button class="seg-btn" data-amb="todo" onclick="setAmbito('todo')">Todo</button>
+    <button class="seg-btn" data-amb="casa" onclick="setAmbito('casa')">Casa</button>
+    <button class="seg-btn" data-amb="mio" onclick="setAmbito('mio')">Mío</button>
   </div>
 
   <div class="seg" role="tablist" aria-label="Periodo">
@@ -284,9 +341,17 @@ body.on-form .fab { display: none; }
     <button class="btn-pink" onclick="renderDash()">Ver</button>
   </div>
 
-  <div class="card a-gas">
-    <div class="a-gas-l">Gastaste</div>
-    <div class="a-gas-v" id="a-gas">—</div>
+  <div class="card a-flujo">
+    <div>
+      <div class="a-gas-l">Te entró</div>
+      <div class="a-gas-v ing" id="a-ing">—</div>
+      <div class="a-flujo-s" id="a-ing-s"></div>
+    </div>
+    <div>
+      <div class="a-gas-l">Gastaste</div>
+      <div class="a-gas-v" id="a-gas">—</div>
+      <div class="a-flujo-s" id="a-gas-s"></div>
+    </div>
     <div class="a-pills"><span class="pill" id="a-count">—</span><span class="pill" id="a-max">—</span></div>
   </div>
 
@@ -297,6 +362,11 @@ body.on-form .fab { display: none; }
 
   <div class="sec-h"><h2>En qué se fue</h2><span id="a-cats-total"></span></div>
   <div class="card a-cats" id="a-cats"></div>
+
+  <div id="a-ing-wrap" style="display:none">
+    <div class="sec-h"><h2>De dónde te entró</h2><span id="a-ingcats-total"></span></div>
+    <div class="card a-cats" id="a-ingcats"></div>
+  </div>
 </div>
 
 <!-- MIS REGISTROS -->
@@ -304,6 +374,11 @@ body.on-form .fab { display: none; }
   <div class="l-top">
     <div class="l-title">Mis registros</div>
     <button class="btn-ghost" id="a-list-adv-btn" onclick="toggleAndreaFilters()">Fechas</button>
+  </div>
+  <div class="seg amb" id="amb-list" role="tablist" aria-label="Qué ver">
+    <button class="seg-btn" data-amb="todo" onclick="setAmbito('todo')">Todo</button>
+    <button class="seg-btn" data-amb="casa" onclick="setAmbito('casa')">Casa</button>
+    <button class="seg-btn" data-amb="mio" onclick="setAmbito('mio')">Mío</button>
   </div>
   <div id="a-adv-filters" class="card a-adv" style="display:none;">
     <div class="a-adv-g">
@@ -406,15 +481,15 @@ body.on-form .fab { display: none; }
     </div>
     <div class="field" id="m-field-cartera">
       <div class="field-label" id="m-cartera-label">Cartera</div>
-      <div class="chips-wrap" id="m-chips-cartera" style="max-height:120px;overflow-y:auto;"></div>
+      <div class="chips-wrap" id="m-chips-cartera" style="max-height:150px;overflow-y:auto;"></div>
     </div>
     <div class="field" id="m-field-dest" style="display:none;">
       <div class="field-label">A (cuenta destino)</div>
-      <div class="chips-wrap" id="m-chips-dest" style="max-height:120px;overflow-y:auto;"></div>
+      <div class="chips-wrap" id="m-chips-dest" style="max-height:150px;overflow-y:auto;"></div>
     </div>
     <div class="field" id="m-field-cat">
       <div class="field-label">Categoría</div>
-      <div class="chips-wrap" id="m-chips-cat" style="max-height:120px;overflow-y:auto;"></div>
+      <div class="chips-wrap" id="m-chips-cat" style="max-height:150px;overflow-y:auto;"></div>
     </div>
     <div class="field">
       <div class="field-label">Nota</div>
@@ -428,62 +503,122 @@ body.on-form .fab { display: none; }
   </div>
 </div>
 
+<!-- ★ v3.0: ALTA / CAMBIO DE UNA CUENTA SUYA -->
+<div class="modal-overlay" id="cuenta-modal" onclick="if(event.target===this)cerrarCuenta()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="cu-title">Nueva cuenta</div>
+    <div class="field">
+      <div class="field-label">Nombre</div>
+      <input class="field-input" type="text" id="cu-nombre" placeholder="Ej. BBVA ANDREA, TDC NU" autocapitalize="characters">
+    </div>
+    <div class="field">
+      <div class="field-label">Tipo</div>
+      <div class="m-seg">
+        <button id="cu-t-ef" onclick="setTipoCuenta('EFECTIVO')">Efectivo o banco</button>
+        <button id="cu-t-tdc" onclick="setTipoCuenta('TARJETA DE CREDITO')">Tarjeta de crédito</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="field-label" id="cu-saldo-l">¿Cuánto tiene hoy?</div>
+      <input class="field-input" type="number" id="cu-saldo" step="0.01" inputmode="decimal" placeholder="0.00">
+      <div class="m-nota" id="cu-saldo-n"></div>
+    </div>
+    <div class="field m-row2" id="cu-tdc">
+      <div><div class="field-label">Día de corte</div><input class="field-input" type="number" id="cu-corte" min="1" max="31" inputmode="numeric" placeholder="Ej. 5"></div>
+      <div><div class="field-label">Día límite de pago</div><input class="field-input" type="number" id="cu-pago" min="1" max="31" inputmode="numeric" placeholder="Ej. 25"></div>
+    </div>
+    <div class="field" id="cu-arch-f" style="display:none">
+      <label class="m-check"><input type="checkbox" id="cu-arch"> Ya no la uso (ocultarla al capturar)</label>
+    </div>
+    <div class="modal-actions">
+      <div class="modal-btn cancel" onclick="cerrarCuenta()">Cancelar</div>
+      <div class="modal-btn save" onclick="guardarCuenta()">Guardar</div>
+    </div>
+  </div>
+</div>
+
+<!-- ★ v3.0: CONECTAR SU SHEET -->
+<div class="modal-overlay" id="conn-modal" onclick="if(event.target===this)cerrarConexion()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Conectar mi Sheet</div>
+    <div id="conn-ok" class="conn-ok" style="display:none"></div>
+    <div class="conn-pasos" id="conn-pasos">
+      Tus cuentas e ingresos se guardan en <b>tu propio Google Sheet</b>, aparte del de la casa.
+      En tu Sheet: menú <b>💗 Flujos Andrea → Conectar la app</b>. Copia el enlace y pégalo aquí. Se hace una vez en cada dispositivo.
+    </div>
+    <div class="field">
+      <div class="field-label">Enlace de conexión</div>
+      <textarea class="field-input" id="conn-link" placeholder="https://flujos-eugenio.vercel.app/andrea#conectar=…"></textarea>
+    </div>
+    <div class="modal-actions">
+      <div class="modal-btn cancel" onclick="cerrarConexion()">Cerrar</div>
+      <div class="modal-btn delete" id="conn-desc" style="display:none" onclick="desconectarMia()">Desconectar</div>
+      <div class="modal-btn save" onclick="conectarDesdeModal()">Conectar</div>
+    </div>
+  </div>
+</div>
+
+<!-- ★ v3.0: NOMBRE DE UNA CATEGORÍA NUEVA -->
+<div class="modal-overlay" id="cat-modal" onclick="if(event.target===this)cerrarCat()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="cat-title">Nueva categoría</div>
+    <div class="field">
+      <div class="field-label">Nombre</div>
+      <input class="field-input" type="text" id="cat-nombre" placeholder="Ej. CLASES DE YOGA" autocapitalize="characters">
+      <div class="m-nota">Solo aparece en tus cuentas. Las de la casa usan la lista de siempre.</div>
+    </div>
+    <div class="modal-actions">
+      <div class="modal-btn cancel" onclick="cerrarCat()">Cancelar</div>
+      <div class="modal-btn save" onclick="guardarCat()">Agregar</div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
+// ═══════════════════════════════════════════════════════════════
+// FLUJOS ANDREA v3.0
+//
+// Dos bases, cada una en su propio Google Sheet:
+//  • CASA: el Sheet de Eugenio (EFECTIVO ANDREA, sus tarjetas, CAJA
+//    FUERTE…). Igual que siempre: alimenta REAL / PROYECCIÓN / ALERTA.
+//  • MÍA: el Sheet propio de Andrea (sus cuentas, sus ingresos). La
+//    conexión (URL + clave) vive solo en este dispositivo, nunca en el
+//    código: el repositorio es público.
+// La app decide a qué Sheet va cada movimiento por la cartera. Lo de la
+// casa y lo de ella no se cruzan: no hay transferencias entre los dos.
+//
+// v3.0 trae además lo que se arregló en la app de Eugenio (v4.9):
+//  • altas, ediciones y borrados en colas que insisten hasta que el
+//    Sheet confirma (antes ediciones y borrados se mandaban una vez);
+//  • sync con 2 minutos de traslape;
+//  • ya no baja TODO el Sheet de la casa en cada vuelta (las filas
+//    vacías del Sheet hacían creer que faltaba algo);
+//  • revisión completa cada 12 h; tocar la versión la fuerza.
+// ═══════════════════════════════════════════════════════════════
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyOVj4HuMjDbCpRWaiTXI5ZsnDM2RuPL9RSGtG8V4628eV0IQSis6FPQ6wNKE52L_GriQ/exec';
 const USUARIO = 'Andrea';
 
+// ── Carteras de la CASA (Sheet de Eugenio)
 const CARTERAS_CASH = ['EFECTIVO','EFECTIVO ANDREA','BANAMEX','BAJIO','SANTANDER','CAJA FUERTE'];
 const CARTERAS_TDC  = ['TDC AMEX PLATINO','TDC LIKE U','TDC AMEX ORO','TDC INVEX VOLARIS','TDC CITI','TDC TARJETA PALACIO'];
 const CARTERAS = [...CARTERAS_CASH, ...CARTERAS_TDC];
 const TDC_CORTE = {'TDC AMEX PLATINO':11,'TDC LIKE U':12,'TDC AMEX ORO':13,'TDC INVEX VOLARIS':12,'TDC CITI':5,'TDC TARJETA PALACIO':8};
 const DIA_PAGO = 24;
-const CAT_GASTO   = ['SUPER','VIAJES','RENTA','GASOLINA','TRANSPORTE / MOVILIDAD','SALUD / DEPORTE','ROPA / ACCESORIOS','FIESTA / COMIDA / RECREACIÓN','DIGITALES','REGALOS','GAS','GASTOS DEPARTAMENTO','COLEGIO','CLASES EXTRACURRICULARES','UBER','ENFERMERA / MUCHACHA','SEGURO COCHES','SEGURO GASTOS MEDICOS','IMPUESTOS','INVERSIÓN','AHORRO GNP','AHORRO HIPERPACK','CRYPTOS','PAGO CREDITO BANCOS','PAGO CREDITO GENERAL','PAGO CREDITO HIPOTECARIO','PRÉSTAMOS'];
+// ★ v3.0: misma lista que la app de Eugenio (faltaba PAGO CREDITO).
+const CAT_GASTO   = ['SUPER','VIAJES','RENTA','GASOLINA','TRANSPORTE / MOVILIDAD','SALUD / DEPORTE','ROPA / ACCESORIOS','FIESTA / COMIDA / RECREACIÓN','DIGITALES','REGALOS','GAS','GASTOS DEPARTAMENTO','COLEGIO','CLASES EXTRACURRICULARES','UBER','ENFERMERA / MUCHACHA','SEGURO COCHES','SEGURO GASTOS MEDICOS','IMPUESTOS','INVERSIÓN','AHORRO GNP','AHORRO HIPERPACK','CRYPTOS','PAGO CREDITO','PAGO CREDITO BANCOS','PAGO CREDITO GENERAL','PAGO CREDITO HIPOTECARIO','PRÉSTAMOS'];
+// Las de ingreso de Eugenio: solo para editar algún movimiento viejo de la casa.
 const CAT_INGRESO = ['NOMINA HIPERPACK','KUBEL','COMISIÓN FACT','PAGO DE PRÉSTAMOS','PEDI PRESTADO','BONOS / COMISIONES HIPERPACK','UTILIDADES DE INVERSIÓN','UTILIDADES HIPERPACK','FILTROS','OTROS'];
+// ★ v3.0: las de ella (su Sheet las trae; estas son las de arranque)
+const CAT_INGRESO_MIA = ['SUELDO','NEGOCIO / VENTAS','REGALOS / APOYOS','RENDIMIENTOS','REEMBOLSOS','OTROS'];
 
-let allRecords = [], myRecords = [], editingId = null, currentFilter = 'todos';
+let myRecords = [], editingId = null, editingRecord = null, currentFilter = 'todos';
 let currentType = 'GASTO', selectedCartera = '', selectedCarteraDest = '', selectedCategoria = '';
-
-document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('f-fecha').value = hoy();
-  renderChipsCartera(); renderChipsCategoria();
-  loadRecords();
-  startAutoRefresh();
-});
-
-function showPage(p) {
-  document.querySelectorAll('.page').forEach(e => e.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(e => e.classList.remove('active'));
-  document.getElementById('page-' + p).classList.add('active');
-  const n = document.getElementById('nav-' + p); if (n) n.classList.add('active');
-  document.body.classList.toggle('on-form', p === 'form');
-  window.scrollTo(0, 0);
-  if (p === 'list') renderRecords();
-  if (p === 'dash') renderDash();
-}
-
-function loadRecords() {
-  try { allRecords = JSON.parse(localStorage.getItem('flujos_records_andrea') || '[]'); } catch(e) { allRecords = []; }
-  // ★ v1.5: lo que no alcanzó a subir sigue pendiente aunque se haya cerrado la app
-  leerCola().forEach(r => { pendingIds.add(r.id); if (!allRecords.some(x => x.id === r.id)) allRecords.unshift(r); });
-  pintarBadgeCola();
-  myRecords = allRecords.filter(r => r.usuario === USUARIO);
-  renderDash();
-
-  // ★ v1.4: recordar el corte del último sync en este dispositivo, para
-  //   pedir solo lo que cambió en vez de bajar todo cada vez que se abre.
-  try {
-    if (allRecords.length) {
-      ultimoSync = localStorage.getItem('flujos_ultimo_sync_andrea') || '';
-      const tot = localStorage.getItem('flujos_total_servidor_andrea');
-      totalServidor = (tot !== null && tot !== '' && !isNaN(Number(tot))) ? Number(tot) : null;
-    }
-  } catch (e) { ultimoSync = ''; }
-
-  indicadorSync('actualizando');
-  autoSync(true);
-}
+let ambito = 'todo';   // ★ v3.0: 'todo' | 'casa' | 'mio'
 
 let aTrendChart = null, aDonutChart = null;
 const PINK_COLORS = ['#f472b6','#a855f7','#4da6ff','#ffb547','#00e096','#ff5050','#06b6d4','#f97316'];
@@ -556,14 +691,567 @@ function fechaDia(iso) {
   if (iso === ayer) return 'Ayer, ' + dia + ' ' + d.getDate();
   return dia.charAt(0).toUpperCase() + dia.slice(1) + ' ' + d.getDate();
 }
+function parseSheetRow(r) {
+  return {
+    id:             String(r['ID'] || r['id'] || ''),
+    fecha:          formatSheetDate(r['FECHA OPERACIÓN'] || r['FECHA OPERACION'] || r['fecha'] || ''),
+    hora:           String(r['HORA'] || ''),
+    cartera:        String(r['CARTERA'] || r['cartera'] || ''),
+    tipo:           String(r['TIPO'] || r['tipo'] || ''),
+    categoria:      String(r['CATEGORIA'] || r['CATEGORÍA'] || r['categoria'] || ''),
+    monto:          parseFloat(r['MONTO'] || r['monto'] || 0),
+    fechaFlujo:     formatSheetDate(r['FECHA FLUJO'] || r['fechaFlujo'] || ''),
+    nota:           String(r['NOTA'] || r['nota'] || ''),
+    usuario:        String(r['USUARIO'] || r['usuario'] || ''),
+    carteraDestino: String(r['CARTERA DESTINO'] || r['carteraDestino'] || ''),
+    // ★ FIX: sin esto, tras cada sync las transferencias perdían el vínculo
+    //   entre sus dos mitades y editar una dejaba la otra intacta.
+    idTransferencia:    String(r['ID TRANSFERENCIA'] || r['idTransferencia'] || ''),
+    montoTransferencia: r['MONTO TRANSFERENCIA'] || r['montoTransferencia'] || '',
+  };
+}
 
+// ── Orden: día más reciente arriba y, dentro del día, lo más reciente
+//    arriba. Si falta HORA cae al id, que ordena cronológicamente solo.
+function ordenarRegistros(arr) {
+  return arr.sort(function(a, b) {
+    const f = String(b.fecha || '').localeCompare(String(a.fecha || ''));
+    if (f !== 0) return f;
+    const h = String(b.hora || '').localeCompare(String(a.hora || ''));
+    if (h !== 0) return h;
+    return String(b.id || '').localeCompare(String(a.id || ''));
+  });
+}
+
+// ── El backend v4 manda {cols, rows} en vez de un objeto por fila.
+function expandirCompacto(data) {
+  if (!data || !Array.isArray(data.rows)) return [];
+  if (!Array.isArray(data.cols) || !data.cols.length) return data.rows;
+  const cols = data.cols;
+  return data.rows.map(function(fila) {
+    const o = {};
+    for (var i = 0; i < cols.length; i++) o[cols[i]] = fila[i];
+    return o;
+  });
+}
+
+let ultimoSync = '';
+let totalServidor = null;
+let ultimoSyncOkMs = 0;
+
+// ═══════════════════════════════════════════════════════════════
+// ★ v3.0 — UNA BASE = UN SHEET. Misma lógica para los dos.
+// Todo lo que se captura, edita o borra entra a una cola guardada en el
+// celular ANTES de mandarse, y solo sale cuando el Sheet confirma. Mandar
+// algo dos veces no duplica: los dos Sheets descartan IDs repetidos.
+// ═══════════════════════════════════════════════════════════════
+function limpioParaEnviar(r) {
+  const o = {};
+  Object.keys(r || {}).forEach(k => { if (k.charAt(0) !== '_') o[k] = r[k]; });
+  return o;
+}
+function desdeConMargen(iso) {
+  const t = Date.parse(iso);
+  return isNaN(t) ? iso : new Date(t - 120000).toISOString();
+}
+
+class Base {
+  constructor(cfg) {
+    this.id = cfg.id; this.cfg = cfg; this.K = cfg.keys;
+    this.records = [];
+    this.pendingIds = new Set();     // altas que todavía no confirma el Sheet
+    this.deletedIds = new Set();     // borradas aquí, esperando confirmación
+    this.borradosSesion = new Set(); // por si se borra algo que iba en camino
+    this.reset();
+  }
+  reset() {
+    this.ultimoSync = ''; this.totalServidor = null; this.invalidas = null;
+    this.busy = false; this.okMs = 0; this.fullForzadoMs = 0; this.fullVacioMs = 0;
+    this.subiendo = false; this.flushing = false; this.estado = '';
+  }
+  url() { return this.cfg.url() || ''; }
+  activa() { return !!this.url(); }
+  clave() { return this.cfg.clave ? (this.cfg.clave() || '') : ''; }
+
+  // ── almacenamiento local
+  lsGet(k, def) { try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
+  lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  setRaw(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  marcar(r) { r._b = this.id; return r; }
+  guardar() { this.lsSet(this.K.recs, this.records); }
+  guardarEstado() {
+    this.setRaw(this.K.sync, this.ultimoSync || '');
+    if (typeof this.totalServidor === 'number') this.setRaw(this.K.total, this.totalServidor);
+    if (typeof this.invalidas === 'number') this.setRaw(this.K.inval, this.invalidas);
+  }
+  cargar() {
+    this.records = (this.lsGet(this.K.recs, []) || []).filter(r => r && r.id).map(r => this.marcar(r));
+    // Lo que quedó en la cola sigue "en camino": se marca para que ningún sync lo borre de aquí.
+    this.leerCola().forEach(q => {
+      this.pendingIds.add(q.id);
+      if (!this.records.some(x => x.id === q.id)) this.records.unshift(this.marcar(Object.assign({}, q)));
+    });
+    this.aplicarOps();
+    ordenarRegistros(this.records);
+    if (this.records.length) {
+      this.ultimoSync = this.raw(this.K.sync) || '';
+      const num = v => (v !== null && v !== '' && !isNaN(Number(v))) ? Number(v) : null;
+      this.totalServidor = num(this.raw(this.K.total));
+      this.invalidas = num(this.raw(this.K.inval));
+    }
+  }
+  olvidar() {   // al desconectar este dispositivo de un Sheet
+    [this.K.recs, this.K.cola, this.K.ops, this.K.sync, this.K.total, this.K.full, this.K.inval].forEach(k => this.del(k));
+    this.records = []; this.pendingIds.clear(); this.deletedIds.clear(); this.borradosSesion.clear();
+    this.reset();
+  }
+
+  // ── red
+  getUrl(desde) {
+    let u = this.url() + '?v=2';
+    if (this.clave()) u += '&k=' + encodeURIComponent(this.clave());
+    if (desde) u += '&desde=' + encodeURIComponent(desde);
+    return u;
+  }
+  post(body) {
+    const b = Object.assign({}, body);
+    if (this.clave()) b.clave = this.clave();
+    return fetch(this.url(), { method: 'POST', body: JSON.stringify(b) })
+      .then(r => r.json())
+      .then(resp => { if (resp && resp.error === 'clave') this.estado = 'clave'; return resp; });
+  }
+
+  // ── cola de altas
+  leerCola() { return this.lsGet(this.K.cola, []) || []; }
+  guardarCola(c) { if (c.length) this.lsSet(this.K.cola, c); else this.del(this.K.cola); pintarBadgeCola(); }
+  encolar(rows) {
+    const c = this.leerCola();
+    rows.forEach(r => {
+      const copia = Object.assign(limpioParaEnviar(r), { _q: Date.now() });
+      const i = c.findIndex(x => x.id === r.id);
+      if (i >= 0) { copia._q = c[i]._q || copia._q; c[i] = copia; } else c.push(copia);
+    });
+    this.guardarCola(c);
+  }
+  quitarDeCola(ids) {
+    const c = this.leerCola(); if (!c.length) return;
+    const s = new Set(ids); const queda = c.filter(x => !s.has(x.id));
+    if (queda.length !== c.length) this.guardarCola(queda);
+  }
+  refrescarCola(rows) {   // si se edita algo que todavía no sube, la cola se queda con lo nuevo
+    const c = this.leerCola(); if (!c.length) return;
+    let cambio = false;
+    rows.forEach(r => { const i = c.findIndex(x => x.id === r.id); if (i >= 0) { c[i] = Object.assign(limpioParaEnviar(r), { _q: c[i]._q }); cambio = true; } });
+    if (cambio) this.guardarCola(c);
+  }
+  reborrar(ids) {   // se borró aquí mientras iba en camino: se vuelve a pedir el borrado
+    ids.filter(id => this.borradosSesion.has(id)).forEach(id => this.encolarOp({ op: 'deleteRow', id }));
+  }
+  flushCola() {
+    if (this.subiendo || !this.activa()) return Promise.resolve();
+    const cola = this.leerCola(); if (!cola.length) return Promise.resolve();
+    this.subiendo = true;
+    const ids = cola.map(x => x.id);
+    const viejos = cola.filter(x => Date.now() - (x._q || 0) > 30000).length;
+    return this.post({ action: 'addRows', rows: cola.map(limpioParaEnviar) })
+      .then(resp => {
+        if (resp && resp.ok) {
+          this.quitarDeCola(ids); this.reborrar(ids);
+          if (viejos) showToast(viejos === 1 ? 'Movimiento pendiente subido ✓' : viejos + ' movimientos pendientes subidos ✓', 'success');
+        }
+      })
+      .catch(() => {})
+      .finally(() => { this.subiendo = false; });
+  }
+  subir(rows) {
+    rows.forEach(r => this.pendingIds.add(r.id));
+    this.encolar(rows);   // primero a la cola: si se cierra la app aquí, no se pierde
+    if (!this.activa()) return Promise.resolve(false);
+    const ids = rows.map(r => r.id);
+    return this.post({ action: 'addRows', rows: rows.map(limpioParaEnviar) })
+      .then(resp => {
+        if (!(resp && resp.ok)) return false;
+        this.quitarDeCola(ids); this.reborrar(ids);
+        setTimeout(() => syncBase(this), 1500);
+        return true;
+      })
+      .catch(() => false);
+  }
+
+  // ── cola de cambios (ediciones, borrados y, en la base de ella, cuentas y categorías)
+  leerOps() { return this.lsGet(this.K.ops, []) || []; }
+  guardarOps(o) { if (o.length) this.lsSet(this.K.ops, o); else this.del(this.K.ops); pintarBadgeCola(); }
+  encolarOp(op) {
+    let ops = this.leerOps();
+    op = Object.assign({}, op, { k: generateId() });
+    if (op.data) op.data = limpioParaEnviar(op.data);
+    if (op.op === 'deleteRow') {
+      ops = ops.filter(o => o.id !== op.id);   // un borrado cancela ediciones previas
+    } else if (op.op === 'updateRow') {
+      if (ops.some(o => o.id === op.id && o.op === 'deleteRow')) return;
+      ops = ops.filter(o => !(o.id === op.id && o.op === 'updateRow'));
+    }
+    ops.push(op);
+    this.guardarOps(ops);
+  }
+  quitarOp(k) { this.guardarOps(this.leerOps().filter(o => o.k !== k)); }
+  flushOps() {
+    if (this.flushing || !this.activa()) return Promise.resolve();
+    if (this.leerCola().length) return Promise.resolve();   // primero tienen que subir las altas
+    const ops = this.leerOps(); if (!ops.length) return Promise.resolve();
+    this.flushing = true;
+    let seguir = true, p = Promise.resolve();
+    ops.forEach(o => {
+      p = p.then(() => {
+        if (!seguir) return;
+        let body;
+        if (o.op === 'updateRow') body = { action: 'updateRow', id: o.id, data: o.data };
+        else if (o.op === 'deleteRow') body = { action: 'deleteRow', id: o.id };
+        else body = Object.assign({ action: o.op }, o.payload || {});
+        return this.post(body).then(resp => {
+          const err = String((resp && resp.error) || '');
+          if (resp && resp.ok) { this.quitarOp(o.k); if (this.cfg.alConfirmarOp) this.cfg.alConfirmarOp(o, resp); return; }
+          if (/no encontrado/i.test(err)) { this.quitarOp(o.k); return; }
+          // El Sheet rechazó el dato (nombre repetido, etc.): reintentar no sirve.
+          if (/^(Ya tienes|Ese nombre|Falta el nombre)/.test(err)) { this.quitarOp(o.k); showToast(err, 'error'); return; }
+          seguir = false;   // ocupado o sin señal: se reintenta en el siguiente sync
+        });
+      });
+    });
+    return p.catch(() => {}).finally(() => { this.flushing = false; });
+  }
+  aplicarOps() {   // lo anotado en la cola manda sobre lo que diga el Sheet hasta que confirme
+    const ops = this.leerOps(); if (!ops.length) return;
+    const borr = new Set(ops.filter(o => o.op === 'deleteRow').map(o => o.id));
+    if (borr.size) this.records = this.records.filter(r => !borr.has(r.id));
+    ops.forEach(o => {
+      if (o.op !== 'updateRow') return;
+      const i = this.records.findIndex(r => r.id === o.id);
+      if (i >= 0) this.records[i] = this.marcar(Object.assign({}, this.records[i], o.data));
+    });
+  }
+  borradosEnCola() { return this.leerOps().filter(o => o.op === 'deleteRow').length; }
+  pendientes() { return this.leerCola().length + this.leerOps().length; }
+  enviar() { return this.flushCola().then(() => this.flushOps()).then(() => this.pendientes() === 0); }
+  guardarCambios(recs) {
+    this.refrescarCola(recs);
+    recs.forEach(r => this.encolarOp({ op: 'updateRow', id: r.id, data: r }));
+    this.guardar();
+    return this.enviar();
+  }
+  borrar(ids) {
+    ids.forEach(id => { this.deletedIds.add(id); this.borradosSesion.add(id); this.pendingIds.delete(id); });
+    this.records = this.records.filter(r => !ids.includes(r.id));
+    this.quitarDeCola(ids);
+    ids.forEach(id => this.encolarOp({ op: 'deleteRow', id }));
+    this.guardar();
+    return this.enviar();
+  }
+
+  // ── sync: primero sube lo pendiente, luego baja solo lo que cambió
+  sync(forzarCompleto) {
+    if (this.busy || !this.activa()) return Promise.resolve(null);
+    this.busy = true;
+    const incremental = !forzarCompleto && !!this.ultimoSync;
+    const url = this.getUrl(incremental ? desdeConMargen(this.ultimoSync) : '');
+    const res = { ok: false, cambio: false, base: this.id };
+    let reintentar = false;
+    return this.flushCola().then(() => this.flushOps()).catch(() => {})
+      .then(() => fetch(url))
+      .then(r => r.json())
+      .then(data => {
+        if (!data || !data.ok) { if (data && data.error === 'clave') this.estado = 'clave'; else this.estado = 'error'; return; }
+        this.estado = 'ok';
+        res.ok = true;
+        if (this.cfg.alRecibir) this.cfg.alRecibir(data);
+        const todas = expandirCompacto(data).map(parseSheetRow);
+        const recibidos = todas.filter(r => r.fecha && r.cartera && r.id).map(r => this.marcar(r));
+        // ★ El total del servidor cuenta también las filas vacías del Sheet.
+        //   Antes eso hacía creer que faltaba algo y se bajaba TODO en cada vuelta.
+        const esperado = typeof data.total === 'number' ? data.total - (this.invalidas || 0) : null;
+        const mios = () => this.records.filter(r => !this.pendingIds.has(r.id)).length + this.borradosEnCola();
+
+        if (data.modo === 'incremental') {
+          if (recibidos.length === 0) {
+            if (esperado !== null && esperado !== mios() && Date.now() - this.fullVacioMs > 120000) {
+              this.fullVacioMs = Date.now(); this.ultimoSync = ''; res.ok = false; reintentar = true; return;
+            }
+            this.ultimoSync = data.servidor || this.ultimoSync;
+            return;
+          }
+          const nuevos = new Set(recibidos.map(r => r.id));
+          this.records = [...recibidos, ...this.records.filter(r => !nuevos.has(r.id))];
+          recibidos.forEach(r => this.pendingIds.delete(r.id));
+          this.quitarDeCola(recibidos.map(r => r.id));
+          this.aplicarOps();
+          // Si a la vez se quitó algo del Sheet, el incremental no lo ve: revisión completa.
+          if (esperado !== null && esperado !== mios() && Date.now() - this.fullForzadoMs > 120000) {
+            this.fullForzadoMs = Date.now(); reintentar = true;
+          }
+        } else {
+          this.invalidas = todas.length - recibidos.length;
+          const ids = new Set(recibidos.map(r => r.id));
+          this.deletedIds.forEach(id => { if (!ids.has(id)) this.deletedIds.delete(id); });
+          this.pendingIds.forEach(id => { if (ids.has(id)) this.pendingIds.delete(id); });
+          const enCamino = this.records.filter(r => this.pendingIds.has(r.id));
+          this.records = [...enCamino, ...recibidos.filter(r => !this.deletedIds.has(r.id))];
+          this.quitarDeCola(recibidos.map(r => r.id));
+          this.aplicarOps();
+          this.setRaw(this.K.full, Date.now());
+        }
+        res.cambio = true;
+        this.ultimoSync = data.servidor || this.ultimoSync;
+        if (typeof data.total === 'number') this.totalServidor = data.total;
+        ordenarRegistros(this.records);
+        this.guardar();
+      })
+      .catch(() => { if (this.estado !== 'clave') this.estado = 'error'; })
+      .then(() => {
+        this.busy = false;
+        if (res.ok) { this.guardarEstado(); this.okMs = Date.now(); }
+        if (reintentar) return this.sync(true).then(r2 => r2 || res);
+        return res;
+      });
+  }
+}
+
+// ── Las dos bases
+function confMia() {
+  try { const c = JSON.parse(localStorage.getItem('andrea_mia_conf') || '{}'); return (c && c.url) ? c : {}; } catch (e) { return {}; }
+}
+const casa = new Base({
+  id: 'casa',
+  url: () => APPS_SCRIPT_URL,
+  // mismas llaves que la v2.0: lo guardado en el celular se conserva al actualizar
+  keys: { recs: 'flujos_records_andrea', cola: 'flujos_cola_andrea', ops: 'flujos_ops_andrea',
+          sync: 'flujos_ultimo_sync_andrea', total: 'flujos_total_servidor_andrea',
+          full: 'flujos_ultimo_full_andrea', inval: 'flujos_invalidas_andrea' },
+  alRecibir: data => {
+    if (data.carteras && data.carteras.length) { try { localStorage.setItem('flujos_carteras', JSON.stringify(data.carteras)); } catch (e) {} }
+  }
+});
+const mia = new Base({
+  id: 'mia',
+  url: () => confMia().url,
+  clave: () => confMia().k,
+  keys: { recs: 'andrea_mia_records', cola: 'andrea_mia_cola', ops: 'andrea_mia_ops',
+          sync: 'andrea_mia_sync', total: 'andrea_mia_total', full: 'andrea_mia_full', inval: 'andrea_mia_inval' },
+  alRecibir: data => aplicarConfigMia(data),
+  alConfirmarOp: (o, resp) => aplicarConfigMia(resp)
+});
+function miaConectada() { return mia.activa(); }
+function baseDe(r) { return r && r._b === 'mia' ? mia : casa; }
+
+// ── Cuentas y categorías de ella (las manda su Sheet; lo que va en camino se suma encima)
+let carterasMiaSrv = [], catsMiaSrv = null;
+function cargarConfigMia() {
+  try { carterasMiaSrv = JSON.parse(localStorage.getItem('andrea_mia_carteras') || '[]') || []; } catch (e) { carterasMiaSrv = []; }
+  try { catsMiaSrv = JSON.parse(localStorage.getItem('andrea_mia_categorias') || 'null'); } catch (e) { catsMiaSrv = null; }
+}
+function aplicarConfigMia(data) {
+  if (!data) return;
+  if (Array.isArray(data.carteras)) {
+    carterasMiaSrv = data.carteras;
+    try { localStorage.setItem('andrea_mia_carteras', JSON.stringify(carterasMiaSrv)); } catch (e) {}
+  }
+  if (data.categorias && typeof data.categorias === 'object') {
+    catsMiaSrv = { INGRESO: data.categorias.INGRESO || [], GASTO: data.categorias.GASTO || [] };
+    try { localStorage.setItem('andrea_mia_categorias', JSON.stringify(catsMiaSrv)); } catch (e) {}
+  }
+}
+function carterasMia() {
+  if (!miaConectada()) return [];
+  const l = carterasMiaSrv.map(c => Object.assign({}, c));
+  mia.leerOps().forEach(o => {
+    if (o.op !== 'guardarCartera' || !o.payload) return;
+    const d = o.payload.data, antes = o.payload.nombreAnterior || d.cartera;
+    const i = l.findIndex(c => c.cartera === antes);
+    const n = Object.assign({}, d, { _pend: true });
+    if (i >= 0) l[i] = n; else l.push(n);
+  });
+  return l;
+}
+function carterasMiaActivas() { return carterasMia().filter(c => c.activa !== false).map(c => c.cartera); }
+function catsMia(tipo) {
+  const l = ((catsMiaSrv && catsMiaSrv[tipo]) || (tipo === 'INGRESO' && !catsMiaSrv ? CAT_INGRESO_MIA : [])).slice();
+  mia.leerOps().forEach(o => {
+    if (o.op === 'guardarCategoria' && o.payload && o.payload.tipo === tipo && !l.includes(o.payload.categoria)) l.push(o.payload.categoria);
+  });
+  return l;
+}
+function esMia(cartera) { return !!cartera && carterasMia().some(c => c.cartera === cartera); }
+function baseDeCartera(cartera) { return esMia(cartera) ? mia : casa; }
+function infoCarteraMia(nombre) { return carterasMia().find(c => c.cartera === nombre) || null; }
+function movimientosMia(nombre) {
+  const t = hoy(); let s = 0;
+  mia.records.forEach(r => { if (r.cartera === nombre && r.fecha <= t) s += parseFloat(r.monto) || 0; });
+  return s;
+}
+function saldoCarteraMia(c) { return (parseFloat(c.saldoInicial) || 0) + movimientosMia(c.cartera); }
+
+function recalc() { myRecords = casa.records.filter(r => r.usuario === USUARIO).concat(mia.records); }
+function registrosAmbito() {
+  if (!miaConectada() || ambito === 'todo') return myRecords;
+  return ambito === 'mio' ? myRecords.filter(r => r._b === 'mia') : myRecords.filter(r => r._b !== 'mia');
+}
+function setAmbito(a) {
+  ambito = a;
+  try { localStorage.setItem('andrea_ambito', a); } catch (e) {}
+  const ap = document.querySelector('.page.active');
+  if (ap && ap.id === 'page-list') renderRecords(); else renderDash();
+}
+function pintarAmbito() {
+  const on = miaConectada();
+  ['amb-dash', 'amb-list'].forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    el.style.display = on ? 'flex' : 'none';
+    el.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.amb === ambito));
+  });
+}
+
+// ── Sync de las dos
+function despuesDeSync() {
+  recalc(); pintarBadgeCola();
+  const ap = document.querySelector('.page.active');
+  if (!ap) return;
+  if (ap.id === 'page-dash') renderDash();
+  else if (ap.id === 'page-list') renderRecords();
+}
+function syncBase(base, forzar) { return base.sync(forzar).then(res => { despuesDeSync(); return res; }); }
+function syncTodo(forzar) {
+  const ps = [casa.sync(forzar)];
+  if (miaConectada()) ps.push(mia.sync(forzar));
+  return Promise.all(ps).then(rs => { despuesDeSync(); return rs; });
+}
+function syncConIndicador(forzar) {
+  return syncTodo(forzar).then(rs => {
+    // El aviso de arriba es por el Sheet de la casa; lo del Sheet de ella se ve en "Mis cuentas".
+    const c = rs[0];
+    indicadorSync(c === null ? 'nada' : (c.ok ? 'ok' : 'error'));
+    return rs;
+  });
+}
+function forzarSyncCompleto() {
+  showToast('Bajando todo de nuevo…', '');
+  indicadorSync('actualizando');
+  const intentar = () => {
+    if (casa.busy || mia.busy) { setTimeout(intentar, 1000); return; }
+    syncConIndicador(true).then(rs => { if (rs[0] && rs[0].ok) showToast(myRecords.length + ' registros ✓', 'success'); });
+  };
+  intentar();
+}
+function programarFull(base) {
+  if (!base.activa()) return;
+  const ult = Number(base.raw(base.K.full) || 0);
+  if (Date.now() - ult < 12 * 3600 * 1000) return;
+  const intentar = () => { if (base.busy) { setTimeout(intentar, 5000); return; } syncBase(base, true); };
+  setTimeout(intentar, 15000);
+}
+function startAutoRefresh() {
+  setInterval(() => syncTodo(false), 45000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    if (Date.now() - casa.okMs > 60000) indicadorSync('actualizando');
+    syncConIndicador(false);
+  });
+  window.addEventListener('online', () => { indicadorSync('actualizando'); syncConIndicador(false); });
+}
+function pintarBadgeCola() {
+  const el = document.getElementById('cola-badge'); if (!el) return;
+  let n = 0;
+  try { n = casa.pendientes() + (miaConectada() ? mia.pendientes() : 0); } catch (e) {}
+  el.textContent = n ? '· ' + n + ' por subir' : '';
+}
+let indicadorActivo = false;
+function indicadorSync(estado) {
+  let el = document.getElementById('sync-pill');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'sync-pill';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);' +
+      'z-index:9999;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;font-family:inherit;' +
+      'background:rgba(30,32,40,.94);color:#e6e8ef;border:1px solid rgba(255,255,255,.08);' +
+      'box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .35s;opacity:0;pointer-events:none;white-space:nowrap;';
+    document.body.appendChild(el);
+  }
+  clearTimeout(el._t);
+  if (estado === 'actualizando') {
+    indicadorActivo = true; el.textContent = 'Actualizando…'; el.style.opacity = '1';
+  } else if (estado === 'ok') {
+    if (!indicadorActivo) return;
+    indicadorActivo = false;
+    const n = casa.pendientes() + (miaConectada() ? mia.pendientes() : 0);
+    el.textContent = n ? 'Conectado · ' + n + ' por subir' : 'Al día'; el.style.opacity = '1';
+    el._t = setTimeout(() => { el.style.opacity = '0'; }, 1800);
+  } else if (estado === 'error') {
+    if (!indicadorActivo) return;
+    indicadorActivo = false; el.textContent = 'Sin conexión: mostrando datos guardados'; el.style.opacity = '1';
+    el._t = setTimeout(() => { el.style.opacity = '0'; }, 4000);
+  } else if (estado === 'nada') {
+    // otra sincronización ya estaba en curso: se quita el aviso sin decir nada
+    indicadorActivo = false;
+    el._t = setTimeout(() => { el.style.opacity = '0'; }, 1500);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('f-fecha').value = hoy();
+  try { ambito = localStorage.getItem('andrea_ambito') || 'todo'; } catch (e) {}
+  cargarConfigMia();
+  casa.cargar();
+  if (miaConectada()) mia.cargar();
+  recalc();
+  pintarBadgeCola();
+  renderChipsCartera(); renderChipsCategoria();
+  renderDash();
+  leerEnlaceDeLaURL();
+  indicadorSync('actualizando');
+  syncConIndicador(false);
+  programarFull(casa); programarFull(mia);
+  startAutoRefresh();
+});
+
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(e => e.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(e => e.classList.remove('active'));
+  document.getElementById('page-' + p).classList.add('active');
+  const n = document.getElementById('nav-' + p); if (n) n.classList.add('active');
+  document.body.classList.toggle('on-form', p === 'form');
+  window.scrollTo(0, 0);
+  if (p === 'list') renderRecords();
+  if (p === 'dash') renderDash();
+  if (p === 'form') { renderChipsCartera(); renderChipsCarteraDest(); renderChipsCategoria(); }
+}
+
+
+// ★ v3.0: iconos y colores para lo nuevo
+ICO.card = 'M3 6h18v12H3zM3 10h18M7 15h4';
+ICO.plus = 'M12 5v14M5 12h14';
+Object.assign(VISUAL_CAT, {
+  'PAGO CREDITO': ['bank', '#5ED3C4'],
+  'SUELDO': ['brief', '#00E096'], 'NEGOCIO / VENTAS': ['brief', '#00E096'], 'REGALOS / APOYOS': ['gift', '#00E096'],
+  'RENDIMIENTOS': ['trend', '#00E096'], 'REEMBOLSOS': ['coin', '#00E096']
+});
+function fmtSigno(n) { return (n < -0.005 ? '−' : '') + '$' + fmtN(n); }
+function nombreLimpio(s) { return String(s || '').replace(/\s+/g, ' ').trim().toUpperCase(); }
+function sinAcentos(s) {
+  return nombreLimpio(s).replace(/[ÁÀÄÂ]/g, 'A').replace(/[ÉÈËÊ]/g, 'E').replace(/[ÍÌÏÎ]/g, 'I').replace(/[ÓÒÖÔ]/g, 'O').replace(/[ÚÙÜÛ]/g, 'U');
+}
+const esLegTransfer = r => r.tipo === 'TRANSFERENCIA' || r.tipo === 'INGRESO POR TRANSFERENCIA';
+
+// ═══ RESUMEN ═══════════════════════════════════════════════════
 function renderDash() {
   const today = hoy();
   const { desde, hasta, label } = getAndreaRango();
   const labelEl = document.getElementById('a-rng-label');
   if (labelEl) labelEl.textContent = label;
   const hastaReal = hasta > today ? today : hasta;
-  const resRango = myRecords.filter(r => r.fecha && r.fecha >= desde && r.fecha <= hastaReal);
+  pintarAmbito();
+  renderMisCuentas();
 
   // Saldo EFECTIVO ANDREA (mismo cálculo de siempre)
   const carteraAndrea = 'EFECTIVO ANDREA';
@@ -573,33 +1261,57 @@ function renderDash() {
     const cfg = carteras.find(x => x.cartera === carteraAndrea);
     saldoAndrea = cfg ? (parseFloat(cfg.saldoInicial) || 0) : 0;
   } catch(e) {}
-  allRecords.forEach(r => { if (r.cartera === carteraAndrea && r.fecha <= today) saldoAndrea += parseFloat(r.monto) || 0; });
+  casa.records.forEach(r => { if (r.cartera === carteraAndrea && r.fecha <= today) saldoAndrea += parseFloat(r.monto) || 0; });
   const saldoEl = document.getElementById('a-saldo');
   if (saldoEl) { saldoEl.textContent = (saldoAndrea < 0 ? '−' : '') + '$' + fmtN(saldoAndrea); saldoEl.classList.toggle('neg', saldoAndrea < 0); }
 
+  const conMia = miaConectada();
+  const verCasa = !conMia || ambito !== 'mio';
+  const verMio = conMia && ambito !== 'casa';
+  const enRango = r => r.fecha && r.fecha >= desde && r.fecha <= hastaReal;
+  const resRango = registrosAmbito().filter(enRango);
+
   // Gastos del periodo
-  let gas = 0, maxGasto = 0, nGastos = 0;
+  let gas = 0, gasCasa = 0, gasMio = 0, maxGasto = 0, nGastos = 0;
   const bycat = {};
   resRango.forEach(r => {
     const m = parseFloat(r.monto) || 0;
     if (m < 0 && r.tipo !== 'TRANSFERENCIA') {
       gas += -m; nGastos++;
+      if (r._b === 'mia') gasMio += -m; else gasCasa += -m;
       if (-m > maxGasto) maxGasto = -m;
       if (r.categoria) bycat[r.categoria] = (bycat[r.categoria] || 0) - m;
     }
   });
   document.getElementById('a-gas').textContent = '$' + fmtN(gas);
+  document.getElementById('a-gas-s').textContent = (verCasa && verMio && gas > 0) ? 'Casa $' + fmtSmart(gasCasa) + ' · Mío $' + fmtSmart(gasMio) : '';
   document.getElementById('a-count').innerHTML = '<b>' + nGastos + '</b>' + (nGastos === 1 ? ' gasto' : ' gastos');
   document.getElementById('a-max').innerHTML = maxGasto > 0 ? 'El mayor: <b>$' + fmtSmart(maxGasto) + '</b>' : 'Sin gastos';
+
+  // ★ v3.0: lo que te entró. De la casa: lo que llega a EFECTIVO ANDREA desde
+  //   otra cartera (lo que te pasa Eugenio). Tuyo: los ingresos de tus cuentas.
+  let deEugenio = 0, propios = 0;
+  const byIng = {};
+  if (verCasa) casa.records.forEach(r => {
+    const m = parseFloat(r.monto) || 0;
+    if (r.cartera === carteraAndrea && r.tipo === 'INGRESO POR TRANSFERENCIA' && m > 0 && enRango(r)) deEugenio += m;
+  });
+  resRango.forEach(r => {
+    const m = parseFloat(r.monto) || 0;
+    if (m > 0 && !esLegTransfer(r)) { propios += m; const c = r.categoria || 'OTROS'; byIng[c] = (byIng[c] || 0) + m; }
+  });
+  const ing = deEugenio + propios;
+  document.getElementById('a-ing').textContent = '$' + fmtN(ing);
+  document.getElementById('a-ing-s').textContent = (verCasa && verMio && ing > 0) ? 'De Eugenio $' + fmtSmart(deEugenio) + ' · Tuyo $' + fmtSmart(propios) : (verCasa && !verMio ? 'Lo que te pasa Eugenio' : '');
 
   // Gastos por mes: los 6 meses que terminan en el mes que estás viendo
   const ref = new Date(aRefDate);
   const ahora = new Date();
   const meses = [];
   for (let i = 5; i >= 0; i--) { let m = ref.getMonth() - i, y = ref.getFullYear(); if (m < 0) { m += 12; y--; } meses.push({ y, m, g: 0 }); }
-  myRecords.forEach(r => {
+  registrosAmbito().forEach(r => {
     const mm = parseFloat(r.monto) || 0;
-    if (!r.fecha || mm >= 0 || r.tipo === 'TRANSFERENCIA') return;
+    if (!r.fecha || mm >= 0 || r.tipo === 'TRANSFERENCIA' || r.fecha > today) return;
     const y = +r.fecha.slice(0, 4), m = +r.fecha.slice(5, 7) - 1;
     const x = meses.find(z => z.y === y && z.m === m); if (x) x.g -= mm;
   });
@@ -614,17 +1326,27 @@ function renderDash() {
   // En qué se fue: categorías de mayor a menor
   const cats = Object.entries(bycat).sort((a, b) => b[1] - a[1]);
   document.getElementById('a-cats-total').textContent = cats.length ? cats.length + (cats.length === 1 ? ' categoría' : ' categorías') : '';
-  document.getElementById('a-cats').innerHTML = cats.length ? cats.map(([c, v]) => {
-    const vis = catVisual({ categoria: c, tipo: 'GASTO', monto: -1 });
-    const p = gas > 0 ? v / gas * 100 : 0;
-    return `<div class="cat-row" onclick="verCategoriaAndrea(this.dataset.cat)" data-cat="${escHtml(c)}">
+  document.getElementById('a-cats').innerHTML = cats.length ? cats.map(([c, v]) => filaCategoria(c, v, gas, false)).join('')
+    : '<div class="empty">Sin gastos en este periodo</div>';
+
+  // De dónde te entró
+  const ings = Object.entries(byIng).sort((a, b) => b[1] - a[1]);
+  if (deEugenio > 0) ings.unshift(['De Eugenio', deEugenio]);
+  document.getElementById('a-ing-wrap').style.display = (verMio && ings.length) ? 'block' : 'none';
+  document.getElementById('a-ingcats-total').textContent = ings.length ? '$' + fmtSmart(ing) : '';
+  document.getElementById('a-ingcats').innerHTML = ings.map(([c, v]) => filaCategoria(c, v, ing, true)).join('');
+}
+function filaCategoria(c, v, total, esIngreso) {
+  const vis = c === 'De Eugenio' ? { d: ICO.wallet, c: '#00E096' } : catVisual({ categoria: c, tipo: esIngreso ? 'INGRESO' : 'GASTO', monto: esIngreso ? 1 : -1 });
+  const p = total > 0 ? v / total * 100 : 0;
+  const buscar = c === 'De Eugenio' ? 'EFECTIVO ANDREA' : c;
+  return `<div class="cat-row" onclick="verCategoriaAndrea(this.dataset.cat)" data-cat="${escHtml(buscar)}">
       <div class="cat-ico" style="background:${hexA(vis.c, 0.16)};color:${vis.c}">${svgIco(vis.d)}</div>
       <div class="cat-main">
         <div class="cat-top"><span class="cat-n">${escHtml(c)}</span><span class="cat-v">$${fmtSmart(v)}</span></div>
-        <div class="cat-bar"><i style="width:${p.toFixed(1)}%"></i></div>
-        <div class="cat-p">${p < 1 && p > 0 ? 'menos de 1' : Math.round(p)}% de lo que gastaste</div>
+        <div class="cat-bar${esIngreso ? ' ing' : ''}"><i style="width:${p.toFixed(1)}%"></i></div>
+        <div class="cat-p">${p < 1 && p > 0 ? 'menos de 1' : Math.round(p)}% de lo que ${esIngreso ? 'te entró' : 'gastaste'}</div>
       </div></div>`;
-  }).join('') : '<div class="empty">Sin gastos en este periodo</div>';
 }
 function irMesAndrea(y, m) {
   aRefDate = new Date(y, m, 15);
@@ -635,6 +1357,47 @@ function verCategoriaAndrea(cat) {
   showPage('list');
 }
 
+// ★ v3.0: tarjeta "Mis cuentas"
+function renderMisCuentas() {
+  const el = document.getElementById('mis-cuentas'), tot = document.getElementById('mc-total');
+  if (!el) return;
+  if (!miaConectada()) {
+    tot.textContent = '';
+    el.innerHTML = `<div class="mc-empty"><b>Lleva tus propias cuentas</b>
+      <p>Tu banco, tu tarjeta y lo que te entra, en tu propio Google Sheet y aparte de lo de la casa. Lo de la casa sigue igual.</p>
+      <button class="btn-pink" onclick="abrirConexion()">Conectar mi Sheet</button></div>`;
+    return;
+  }
+  let aviso = '';
+  if (mia.estado === 'clave') aviso = '<div class="mc-aviso" onclick="abrirConexion()">La conexión con tu Sheet cambió. Toca aquí y vuelve a pegar tu enlace.</div>';
+  else if (mia.estado === 'error') aviso = '<div class="mc-aviso">No pude hablar con tu Sheet: mostrando lo guardado aquí.</div>';
+  const visibles = carterasMia().filter(c => c.activa !== false || Math.abs(saldoCarteraMia(c)) > 0.005);
+  if (!visibles.length) {
+    tot.textContent = '';
+    el.innerHTML = aviso + `<div class="mc-empty"><b>Agrega tu primera cuenta</b>
+      <p>Por ejemplo tu cuenta de banco o tu tarjeta. Pones cuánto tiene hoy y desde ahí se lleva sola con lo que captures.</p>
+      <button class="btn-pink" onclick="abrirCuenta()">Agregar cuenta</button></div>`;
+    return;
+  }
+  let total = 0;
+  const filas = visibles.map(c => {
+    const s = saldoCarteraMia(c); total += s;
+    const tdc = c.tipo === 'TARJETA DE CREDITO';
+    const sub = (tdc ? 'Tarjeta' + (c.diaCorte ? ' · corta el ' + c.diaCorte : '') : 'Efectivo o banco') +
+      (c.activa === false ? ' · ya no la usas' : '') + (c._pend ? ' · por subir' : '');
+    const val = tdc
+      ? (s < -0.005 ? `<div class="mc-v debe">$${fmtN(s)}<small>debes</small></div>`
+                    : `<div class="mc-v">$${fmtN(s)}<small>${s > 0.005 ? 'a favor' : 'al corriente'}</small></div>`)
+      : `<div class="mc-v${s < -0.005 ? ' debe' : ''}">${fmtSigno(s)}</div>`;
+    return `<div class="mc-row" data-c="${escHtml(c.cartera)}" onclick="abrirCuenta(this.dataset.c)">
+      <div class="mc-ico">${svgIco(tdc ? ICO.card : ICO.bank)}</div>
+      <div class="mc-main"><div class="mc-n">${escHtml(c.cartera)}</div><div class="mc-s">${sub}</div></div>${val}</div>`;
+  }).join('');
+  tot.textContent = 'Total ' + fmtSigno(total);
+  el.innerHTML = aviso + filas + `<div class="mc-add" onclick="abrirCuenta()">${svgIco(ICO.plus)}Agregar cuenta</div>`;
+}
+
+// ═══ MIS REGISTROS ═════════════════════════════════════════════
 function setFilter(f, el) {
   currentFilter = f;
   document.querySelectorAll('#page-list .filter-pill').forEach(p => p.classList.remove('active'));
@@ -657,16 +1420,17 @@ function moverMesLista(d) {
   listMonth = y + '-' + String(m).padStart(2, '0');
   renderRecords();
 }
-// Las dos partes de una transferencia (salida y entrada)
+// Las dos partes de una transferencia (salida y entrada), siempre dentro del mismo Sheet
 function legsTransfer(r) {
+  const recs = baseDe(r).records;
   if (!r.idTransferencia) {
     // Transferencias viejas sin id: se emparejan por fecha, monto y cartera que recibe
     const m = Math.abs(parseFloat(r.monto) || 0).toFixed(2);
     const igual = x => !x.idTransferencia && x.fecha === r.fecha && Math.abs(parseFloat(x.monto) || 0).toFixed(2) === m;
-    if (r.tipo === 'TRANSFERENCIA') return { salida: r, entrada: allRecords.find(x => x.tipo === 'INGRESO POR TRANSFERENCIA' && x.cartera === r.carteraDestino && igual(x)) || null, sinId: true };
-    return { salida: allRecords.find(x => x.tipo === 'TRANSFERENCIA' && x.carteraDestino === r.cartera && igual(x)) || null, entrada: r, sinId: true };
+    if (r.tipo === 'TRANSFERENCIA') return { salida: r, entrada: recs.find(x => x.tipo === 'INGRESO POR TRANSFERENCIA' && x.cartera === r.carteraDestino && igual(x)) || null, sinId: true };
+    return { salida: recs.find(x => x.tipo === 'TRANSFERENCIA' && x.carteraDestino === r.cartera && igual(x)) || null, entrada: r, sinId: true };
   }
-  const legs = allRecords.filter(x => x.idTransferencia === r.idTransferencia);
+  const legs = recs.filter(x => x.idTransferencia === r.idTransferencia);
   return { salida: legs.find(x => x.tipo === 'TRANSFERENCIA') || null, entrada: legs.find(x => x.tipo === 'INGRESO POR TRANSFERENCIA') || null, sinId: false };
 }
 function filaRegistro(r) {
@@ -674,7 +1438,8 @@ function filaRegistro(r) {
   const vis = catVisual(r);
   const item = document.createElement('div'); item.className = 'record-item';
   const icono = `<div class="record-icon" style="background:${hexA(vis.c, 0.16)};color:${vis.c}">${svgIco(vis.d)}</div>`;
-  if (r.tipo === 'TRANSFERENCIA' || r.tipo === 'INGRESO POR TRANSFERENCIA') {
+  const tag = (r._b === 'mia' && ambito === 'todo') ? '<span class="tag-mio">Mío</span>' : '';
+  if (esLegTransfer(r)) {
     const t = legsTransfer(r);
     const monto = Math.abs(parseFloat((t.salida || t.entrada).monto) || 0);
     const destino = t.salida ? t.salida.carteraDestino : (t.entrada ? t.entrada.cartera : '');
@@ -687,7 +1452,7 @@ function filaRegistro(r) {
                  : `<div class="x-leg miss"><span class="x-dot"></span><span>Entra a ${escHtml(nombreCartera(destino))}</span><b>Falta</b></div>`);
     item.innerHTML = `${icono}
       <div class="record-body">
-        <div class="record-cat"><span>Transferencia</span></div>
+        <div class="record-cat"><span>Transferencia</span>${tag}</div>
         <div class="x-legs">${out}${inn}</div>
         ${r.nota ? `<div class="record-meta">${escHtml(r.nota)}</div>` : ''}
       </div>
@@ -695,7 +1460,7 @@ function filaRegistro(r) {
   } else {
     item.innerHTML = `${icono}
       <div class="record-body">
-        <div class="record-cat"><span>${escHtml(r.categoria || r.tipo)}</span></div>
+        <div class="record-cat"><span>${escHtml(r.categoria || r.tipo)}</span>${tag}</div>
         <div class="record-meta">${escHtml(nombreCartera(r.cartera))}${r.nota ? ' · ' + escHtml(r.nota) : ''}</div>
       </div>
       <div class="record-amount ${m > 0 ? 'pos' : 'neg'}">${m > 0 ? '+' : '−'}$${fmtSmart(m)}</div>`;
@@ -704,12 +1469,13 @@ function filaRegistro(r) {
   return item;
 }
 function renderRecords() {
+  pintarAmbito();
   const list = document.getElementById('records-list'); list.innerHTML = '';
   const today = hoy();
   const search = (document.getElementById('a-search')?.value || '').toLowerCase().trim();
   const modoPeriodo = !search && !aListFilters.desde && !aListFilters.hasta;
-  let recs = myRecords.filter(r => r.fecha && r.fecha <= today);
-  if (currentFilter === 'TRANSFERENCIA') recs = recs.filter(r => r.tipo === 'TRANSFERENCIA' || r.tipo === 'INGRESO POR TRANSFERENCIA');
+  let recs = registrosAmbito().filter(r => r.fecha && r.fecha <= today);
+  if (currentFilter === 'TRANSFERENCIA') recs = recs.filter(esLegTransfer);
   else if (currentFilter !== 'todos') recs = recs.filter(r => r.tipo === currentFilter);
   if (aListFilters.desde) recs = recs.filter(r => r.fecha >= aListFilters.desde);
   if (aListFilters.hasta) recs = recs.filter(r => r.fecha <= aListFilters.hasta);
@@ -769,7 +1535,7 @@ function renderRecords() {
   });
 }
 
-// FORM
+// ═══ NUEVO MOVIMIENTO ══════════════════════════════════════════
 function setType(t, el) {
   currentType = t;
   document.querySelectorAll('.type-tab').forEach(b => b.classList.remove('active'));
@@ -780,52 +1546,90 @@ function setType(t, el) {
   document.getElementById('label-cartera').textContent = t==='TRANSFERENCIA'?'Cartera origen':'Cartera';
   renderChipsCartera(); renderChipsCategoria(); renderChipsCarteraDest();
 }
+function chipGrupo(wrap, texto) {
+  const g = document.createElement('div'); g.className = 'chip-grp'; g.textContent = texto; wrap.appendChild(g);
+}
+function chip(wrap, texto, activo, cls, onclick, extra) {
+  const el = document.createElement('div');
+  el.className = 'chip' + (extra ? ' ' + extra : '') + (activo ? ' active' + (cls ? ' ' + cls : '') : '');
+  el.textContent = texto;
+  el.onclick = onclick;
+  wrap.appendChild(el);
+  return el;
+}
+function clsTipo() { return currentType === 'INGRESO' ? 'ing' : currentType === 'GASTO' ? 'gas' : 'tra'; }
 
 function renderChipsCartera() {
   const wrap = document.getElementById('chips-cartera'); wrap.innerHTML = '';
-  const list = currentType==='INGRESO' ? CARTERAS_CASH : CARTERAS;
-  list.forEach(c => {
-    const el = document.createElement('div');
-    const colorCls = currentType==='INGRESO'?' ing':currentType==='GASTO'?' gas':' tra';
-    el.className = 'chip'+(selectedCartera===c?' active'+colorCls:'');
-    el.textContent = c;
-    el.onclick = () => { selectedCartera=c; renderChipsCartera(); if(currentType==='TRANSFERENCIA') renderChipsCarteraDest(); };
-    wrap.appendChild(el);
-  });
+  const cls = clsTipo();
+  if (currentType === 'INGRESO' && !miaConectada()) {
+    wrap.innerHTML = '<div class="f-hint">Tus ingresos se anotan en <b>tus cuentas</b>, que viven en tu propio Google Sheet. Lo de la casa no cambia.<br><button class="btn-pink" onclick="abrirConexion()">Conectar mi Sheet</button></div>';
+    return;
+  }
+  const mias = carterasMiaActivas();
+  const conGrupos = miaConectada();
+  if (currentType !== 'INGRESO') {
+    if (conGrupos) chipGrupo(wrap, 'De la casa');
+    CARTERAS.forEach(c => chip(wrap, c, selectedCartera === c, cls, () => elegirCartera(c)));
+  }
+  if (conGrupos) {
+    chipGrupo(wrap, currentType === 'INGRESO' ? 'Tus cuentas' : 'Mías');
+    mias.forEach(c => chip(wrap, c, selectedCartera === c, cls, () => elegirCartera(c)));
+    chip(wrap, '+ Cuenta nueva', false, '', () => abrirCuenta(null, true), 'nueva');
+  }
 }
-
+function elegirCartera(c) {
+  selectedCartera = c;
+  if (selectedCarteraDest && (selectedCarteraDest === c || baseDeCartera(selectedCarteraDest) !== baseDeCartera(c))) selectedCarteraDest = '';
+  if (selectedCategoria && !categoriasPara(currentType, c).includes(selectedCategoria)) selectedCategoria = '';
+  renderChipsCartera(); renderChipsCarteraDest(); renderChipsCategoria();
+}
+function carterasDelLado(base) { return base === mia ? carterasMiaActivas() : CARTERAS; }
 function renderChipsCarteraDest() {
   const wrap = document.getElementById('chips-cartera-dest'); wrap.innerHTML = '';
-  CARTERAS.filter(c => c!==selectedCartera).forEach(c => {
-    const el = document.createElement('div');
-    el.className = 'chip tra'+(selectedCarteraDest===c?' active':'');
-    el.textContent = c;
-    el.onclick = () => { selectedCarteraDest=c; renderChipsCarteraDest(); };
-    wrap.appendChild(el);
-  });
+  if (currentType !== 'TRANSFERENCIA') return;
+  if (!selectedCartera) { wrap.innerHTML = '<div class="m-nota">Primero elige de dónde sale.</div>'; return; }
+  const b = baseDeCartera(selectedCartera);
+  carterasDelLado(b).filter(c => c !== selectedCartera)
+    .forEach(c => chip(wrap, c, selectedCarteraDest === c, 'tra', () => { selectedCarteraDest = c; renderChipsCarteraDest(); }));
+  if (miaConectada()) {
+    const n = document.createElement('div'); n.className = 'm-nota'; n.style.flexBasis = '100%';
+    n.textContent = b === mia ? 'Solo entre tus cuentas: lo tuyo y lo de la casa no se mezclan.' : 'Solo entre carteras de la casa: lo tuyo y lo de la casa no se mezclan.';
+    wrap.appendChild(n);
+  }
 }
-
+function categoriasPara(tipo, cartera, base) {
+  if (tipo === 'INGRESO') return catsMia('INGRESO');
+  const esDeElla = base ? base === mia : (!!cartera && baseDeCartera(cartera) === mia);
+  if (!esDeElla) return CAT_GASTO;
+  return CAT_GASTO.concat(catsMia('GASTO').filter(c => !CAT_GASTO.includes(c)));
+}
 function renderChipsCategoria() {
   const wrap = document.getElementById('chips-categoria'); wrap.innerHTML = '';
-  const cats = currentType==='INGRESO'?CAT_INGRESO:CAT_GASTO;
-  const cls = currentType==='INGRESO'?'ing':'gas';
-  cats.forEach(c => {
-    const el = document.createElement('div');
-    el.className = 'chip'+(selectedCategoria===c?' active '+cls:'');
-    el.textContent = c;
-    el.onclick = () => { selectedCategoria=c; renderChipsCategoria(); };
-    wrap.appendChild(el);
-  });
+  if (currentType === 'TRANSFERENCIA') return;
+  if (currentType === 'INGRESO' && !miaConectada()) return;
+  const cls = currentType === 'INGRESO' ? 'ing' : 'gas';
+  categoriasPara(currentType, selectedCartera).forEach(c => chip(wrap, c, selectedCategoria === c, cls, () => { selectedCategoria = c; renderChipsCategoria(); }));
+  const puedeNueva = currentType === 'INGRESO' || (selectedCartera && baseDeCartera(selectedCartera) === mia);
+  if (puedeNueva) chip(wrap, '+ Nueva', false, '', () => abrirCat(currentType), 'nueva');
 }
 
 function calcFechaFlujo(fechaStr, cartera) {
-  if (!CARTERAS_TDC.includes(cartera)) return fechaStr;
-  const parts = fechaStr.split('-');
-  const anioOp=parseInt(parts[0]), mesOp=parseInt(parts[1])-1, diaOp=parseInt(parts[2]);
-  const corte=TDC_CORTE[cartera]||1;
-  let mesPago=mesOp, anioPago=anioOp;
-  if (diaOp>corte) { mesPago++; if(mesPago>11){mesPago=0;anioPago++;} }
-  return `${anioPago}-${String(mesPago+1).padStart(2,'0')}-${String(DIA_PAGO).padStart(2,'0')}`;
+  let corte, pago;
+  if (CARTERAS_TDC.includes(cartera)) { corte = TDC_CORTE[cartera] || 1; pago = DIA_PAGO; }
+  else {
+    const c = infoCarteraMia(cartera);
+    if (!c || c.tipo !== 'TARJETA DE CREDITO' || !c.diaCorte || !c.diaPago) return fechaStr;
+    corte = +c.diaCorte; pago = +c.diaPago;
+  }
+  const p = fechaStr.split('-').map(Number);
+  // Mes en que corta esta compra, y luego el primer día de pago después de ese corte
+  let yc = p[0], mc = p[1] - 1;
+  if (p[2] > corte) { mc++; if (mc > 11) { mc = 0; yc++; } }
+  let yp = yc, mp = mc;
+  if (pago <= corte) { mp++; if (mp > 11) { mp = 0; yp++; } }
+  const ultimo = new Date(yp, mp + 1, 0).getDate();
+  return `${yp}-${String(mp + 1).padStart(2, '0')}-${String(Math.min(pago, ultimo)).padStart(2, '0')}`;
 }
 
 function guardarRegistro() {
@@ -838,8 +1642,9 @@ function guardarRegistro() {
   if (currentType!=='TRANSFERENCIA'&&!selectedCategoria) return showToast('Selecciona una categoría','error');
   if (currentType==='TRANSFERENCIA'&&!selectedCarteraDest) return showToast('Selecciona cartera destino','error');
 
-  const btn=document.getElementById('btn-guardar');
-  btn.classList.add('loading'); btn.textContent='Guardando...';
+  const base = baseDeCartera(selectedCartera);
+  if (currentType === 'INGRESO' && base !== mia) return showToast('Los ingresos van en tus cuentas', 'error');
+  if (currentType === 'TRANSFERENCIA' && baseDeCartera(selectedCarteraDest) !== base) return showToast('Lo tuyo y lo de la casa no se mezclan: elige el destino del mismo lado', 'error');
 
   const regs=[];
   if (currentType==='TRANSFERENCIA') {
@@ -851,48 +1656,35 @@ function guardarRegistro() {
     regs.push({id:generateId(),fecha,hora:getHora(),cartera:selectedCartera,tipo:currentType,categoria:selectedCategoria,monto:m,nota,fechaFlujo:calcFechaFlujo(fecha,selectedCartera),usuario:USUARIO,carteraDestino:'',idTransferencia:'',montoTransferencia:''});
   }
 
-  // Agregar localmente de inmediato
-  regs.forEach(r => { allRecords.unshift(r); pendingIds.add(r.id); });
-  myRecords = allRecords.filter(r => r.usuario === USUARIO);
-  localStorage.setItem('flujos_records_andrea', JSON.stringify(allRecords));
+  // ★ v3.0: a la cola ANTES de mandarse (subir() lo hace primero), y se ve de inmediato
+  regs.forEach(r => base.marcar(r));
+  const envio = base.subir(regs);
+  base.records.unshift(...regs);
+  ordenarRegistros(base.records);
+  base.guardar();
+  recalc();
+
   document.getElementById('f-monto').value='';
   document.getElementById('f-nota').value='';
   document.getElementById('f-fecha').value=hoy();
   selectedCartera=''; selectedCarteraDest=''; selectedCategoria='';
-  renderChipsCartera(); renderChipsCategoria();
-  btn.classList.remove('loading'); btn.textContent='Guardar registro';
+  renderChipsCartera(); renderChipsCategoria(); renderChipsCarteraDest();
   showToast('Guardando...', '');
   showPage('dash');
-
-  // Enviar al Sheet en background
-  encolar(regs);
-  const pendienteMsg = () => showToast('Guardado en tu celular. Se sube solo en cuanto haya señal', '');
-  fetch(APPS_SCRIPT_URL, {method:'POST', body:JSON.stringify({action:'addRows', rows:regs})})
-    .then(r => r.json())
-    .then(data => {
-      if (data.ok) { quitarDeCola(regs.map(r => r.id)); showToast('Registro guardado ✓', 'success'); }
-      else pendienteMsg();
-    })
-    .catch(pendienteMsg);
+  envio.then(ok => showToast(ok ? 'Registro guardado ✓' : 'Guardado en tu celular. Se sube solo en cuanto haya señal', ok ? 'success' : ''));
 }
 
-// EDIT MODAL
-let editingRecord = null;
-let mSelectedCartera = '';
-let mSelectedCat = '';
-
-let mSelectedDest = '';
-
+// ═══ EDITAR ════════════════════════════════════════════════════
+let mSelectedCartera = '', mSelectedCat = '', mSelectedDest = '';
 function openEditModal(r) {
-  const isTransfer = r.tipo === 'TRANSFERENCIA' || r.tipo === 'INGRESO POR TRANSFERENCIA';
-
+  const base = baseDe(r);
+  const isTransfer = esLegTransfer(r);
   // En transferencias, editar SIEMPRE desde la mitad de salida (la que resta),
   // así "origen" y "destino" nunca se invierten.
   if (isTransfer && r.idTransferencia) {
-    const salida = allRecords.find(x => x.idTransferencia === r.idTransferencia && (parseFloat(x.monto) || 0) < 0);
+    const salida = base.records.find(x => x.idTransferencia === r.idTransferencia && (parseFloat(x.monto) || 0) < 0);
     if (salida) r = salida;
   }
-
   editingId = r.id;
   editingRecord = r;
   mSelectedCartera = r.cartera;
@@ -909,141 +1701,278 @@ function openEditModal(r) {
   document.getElementById('m-field-cartera').style.display = 'block';
   document.getElementById('m-field-dest').style.display = isTransfer ? 'block' : 'none';
   document.getElementById('m-field-cat').style.display = isTransfer ? 'none' : 'block';
-  const delBtn = document.querySelector('.modal-btn.delete');
+  const delBtn = document.querySelector('#edit-modal .modal-btn.delete');
   if (delBtn) delBtn.textContent = isTransfer ? 'Eliminar transferencia' : 'Eliminar';
 
-  renderEditCarteraChips(isTransfer);
+  renderEditCarteraChips();
   if (isTransfer) renderEditDestChips();
-  else {
-    const cats = r.monto > 0 ? CAT_INGRESO : CAT_GASTO;
-    renderEditCatChips(cats);
-  }
+  else renderEditCatChips();
   document.getElementById('edit-modal').classList.add('show');
 }
-
-function renderEditCarteraChips(isTransfer) {
-  const wrap = document.getElementById('m-chips-cartera'); wrap.innerHTML = '';
-  CARTERAS.forEach(ca => {
-    const el = document.createElement('div');
-    el.className = 'chip' + (mSelectedCartera === ca ? ' active' : '');
-    el.textContent = ca;
-    el.onclick = () => { mSelectedCartera = ca; renderEditCarteraChips(isTransfer); };
-    wrap.appendChild(el);
-  });
+// Al editar, solo se puede mover dentro del mismo lado (casa o tuyo).
+function carterasEdicion() {
+  const base = baseDe(editingRecord);
+  const l = base === mia ? carterasMiaActivas() : CARTERAS.slice();
+  [editingRecord.cartera, editingRecord.carteraDestino].forEach(c => { if (c && !l.includes(c)) l.push(c); });
+  return l;
 }
-
+function renderEditCarteraChips() {
+  const wrap = document.getElementById('m-chips-cartera'); wrap.innerHTML = '';
+  carterasEdicion().forEach(ca => chip(wrap, ca, mSelectedCartera === ca, '', () => { mSelectedCartera = ca; renderEditCarteraChips(); }));
+}
 function renderEditDestChips() {
   const wrap = document.getElementById('m-chips-dest'); wrap.innerHTML = '';
-  CARTERAS.forEach(ca => {
-    const el = document.createElement('div');
-    el.className = 'chip' + (mSelectedDest === ca ? ' active' : '');
-    el.textContent = ca;
-    el.onclick = () => { mSelectedDest = ca; renderEditDestChips(); };
-    wrap.appendChild(el);
-  });
+  carterasEdicion().forEach(ca => chip(wrap, ca, mSelectedDest === ca, '', () => { mSelectedDest = ca; renderEditDestChips(); }));
 }
-
-function renderEditCatChips(cats) {
+function renderEditCatChips() {
   const wrap = document.getElementById('m-chips-cat'); wrap.innerHTML = '';
-  cats.forEach(ca => {
-    const el = document.createElement('div');
-    el.className = 'chip' + (mSelectedCat === ca ? ' active' : '');
-    el.textContent = ca;
-    el.onclick = () => { mSelectedCat = ca; renderEditCatChips(cats); };
-    wrap.appendChild(el);
-  });
+  const base = baseDe(editingRecord);
+  const esIng = (parseFloat(editingRecord.monto) || 0) > 0;
+  const cats = (esIng ? (base === mia ? catsMia('INGRESO') : CAT_INGRESO) : categoriasPara('GASTO', '', base)).slice();
+  if (editingRecord.categoria && !cats.includes(editingRecord.categoria)) cats.unshift(editingRecord.categoria);
+  cats.forEach(ca => chip(wrap, ca, mSelectedCat === ca, '', () => { mSelectedCat = ca; renderEditCatChips(); }));
 }
-function closeModal() { document.getElementById('edit-modal').classList.remove('show'); editingId=null; }
+function closeModal() { document.getElementById('edit-modal').classList.remove('show'); editingId = null; }
+function avisoEnvio(ok, msgOk) {
+  showToast(ok ? msgOk : 'Guardado aquí — se sube solo al recuperar conexión', ok ? 'success' : '');
+}
 
 function actualizarRegistro() {
-  if (!editingId) return;
-  const idx=allRecords.findIndex(x=>x.id===editingId); if(idx<0) return;
-  const r=allRecords[idx];
-  const nm=Math.abs(parseFloat(document.getElementById('m-monto').value)||0);
-  const nuevaNota=document.getElementById('m-nota').value.trim();
-  const nuevaFecha=document.getElementById('m-fecha').value;
-  const isTransfer = r.tipo === 'TRANSFERENCIA' || r.tipo === 'INGRESO POR TRANSFERENCIA';
+  if (!editingId || !editingRecord) return;
+  const base = baseDe(editingRecord);
+  const r = base.records.find(x => x.id === editingId); if (!r) return;
+  const nm = Math.abs(parseFloat(document.getElementById('m-monto').value) || 0);
+  if (!nm) return showToast('Ingresa un monto válido', 'error');
+  const nuevaNota = document.getElementById('m-nota').value.trim();
+  const nuevaFecha = document.getElementById('m-fecha').value;
+  if (!nuevaFecha) return showToast('Selecciona una fecha', 'error');
+  const isTransfer = esLegTransfer(r);
 
   if (isTransfer && r.idTransferencia) {
-    const salida  = allRecords.find(x=>x.idTransferencia===r.idTransferencia && (parseFloat(x.monto)||0)<0);
-    const entrada = allRecords.find(x=>x.idTransferencia===r.idTransferencia && (parseFloat(x.monto)||0)>0);
+    const salida  = base.records.find(x => x.idTransferencia === r.idTransferencia && (parseFloat(x.monto) || 0) < 0);
+    const entrada = base.records.find(x => x.idTransferencia === r.idTransferencia && (parseFloat(x.monto) || 0) > 0);
     const origen  = mSelectedCartera || r.cartera;
     const destino = mSelectedDest || r.carteraDestino;
-    if (!salida || !entrada) { showToast('No encontré la otra mitad','error'); return; }
-    if (origen === destino) { showToast('Origen y destino no pueden ser iguales','error'); return; }
+    if (!salida || !entrada) { showToast('No encontré la otra mitad', 'error'); return; }
+    if (origen === destino) { showToast('Origen y destino no pueden ser iguales', 'error'); return; }
 
-    salida.cartera=origen; salida.carteraDestino=destino; salida.monto=-nm;
-    salida.montoTransferencia=nm; salida.nota=nuevaNota; salida.fecha=nuevaFecha; salida.fechaFlujo=nuevaFecha;
-    entrada.cartera=destino; entrada.carteraDestino=''; entrada.monto=nm;
-    entrada.montoTransferencia=nm; entrada.nota=nuevaNota; entrada.fecha=nuevaFecha; entrada.fechaFlujo=nuevaFecha;
+    salida.cartera = origen; salida.carteraDestino = destino; salida.monto = -nm;
+    salida.montoTransferencia = nm; salida.nota = nuevaNota; salida.fecha = nuevaFecha; salida.fechaFlujo = nuevaFecha;
+    entrada.cartera = destino; entrada.carteraDestino = ''; entrada.monto = nm;
+    entrada.montoTransferencia = nm; entrada.nota = nuevaNota; entrada.fecha = nuevaFecha; entrada.fechaFlujo = nuevaFecha;
 
-    myRecords=allRecords.filter(x=>x.usuario===USUARIO);
-    localStorage.setItem('flujos_records_andrea',JSON.stringify(allRecords));
-    refrescarCola([salida, entrada]);
+    ordenarRegistros(base.records); recalc();
     closeModal(); renderRecords(); renderDash();
-    showToast('Actualizando transferencia...','');
-    Promise.all([
-      fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'updateRow',id:salida.id,data:salida})}).then(x=>x.json()),
-      fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'updateRow',id:entrada.id,data:entrada})}).then(x=>x.json())
-    ]).then(()=>showToast('Transferencia actualizada ✓','success'))
-      .catch(()=>showToast('Error al actualizar','error'));
+    showToast('Actualizando transferencia...', '');
+    // ★ v3.0: las dos mitades van a la cola y se insiste hasta que el Sheet confirme cada una
+    base.guardarCambios([salida, entrada]).then(ok => avisoEnvio(ok, 'Transferencia actualizada ✓'));
     return;
   }
 
-  r.nota=nuevaNota;
-  r.fecha=nuevaFecha;
-  r.monto=r.monto<0?-nm:nm;
-  r.cartera=mSelectedCartera||r.cartera;
-  r.categoria=mSelectedCat||r.categoria;
-  r.fechaFlujo=calcFechaFlujo(r.fecha,r.cartera);
-  myRecords=allRecords.filter(r=>r.usuario===USUARIO);
-  localStorage.setItem('flujos_records_andrea',JSON.stringify(allRecords));
+  r.nota = nuevaNota;
+  r.fecha = nuevaFecha;
+  r.monto = r.monto < 0 ? -nm : nm;
+  r.cartera = mSelectedCartera || r.cartera;
+  if (!isTransfer) r.categoria = mSelectedCat || r.categoria;
+  r.fechaFlujo = isTransfer ? r.fecha : calcFechaFlujo(r.fecha, r.cartera);
+  ordenarRegistros(base.records); recalc();
   closeModal(); renderRecords(); renderDash();
-  refrescarCola([r]);
-  fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'updateRow',id:r.id,data:r})})
-    .then(r=>r.json())
-    .then(()=>{ showToast('Actualizado ✓','success'); })
-    .catch(()=>showToast('Error al actualizar','error'));
+  showToast('Actualizando...', '');
+  base.guardarCambios([r]).then(ok => avisoEnvio(ok, 'Actualizado ✓'));
 }
 
 function eliminarRegistro() {
-  if (!editingId) return;
-  const idx=allRecords.findIndex(x=>x.id===editingId); if(idx<0) return;
-  const r=allRecords[idx];
-  const isTransfer = r.tipo === 'TRANSFERENCIA' || r.tipo === 'INGRESO POR TRANSFERENCIA';
-  const signo = Math.sign(parseFloat(r.monto) || 0);
-  const parejo = (isTransfer && r.idTransferencia)
-    ? (allRecords.find(x=>x.id!==r.id && x.idTransferencia===r.idTransferencia && Math.sign(parseFloat(x.monto)||0)===-signo)
-       || allRecords.find(x=>x.id!==r.id && x.idTransferencia===r.idTransferencia))
-    : null;
+  if (!editingId || !editingRecord) return;
+  const base = baseDe(editingRecord);
+  const r = base.records.find(x => x.id === editingId); if (!r) return;
+  const ids = [r.id];
+  if (esLegTransfer(r) && r.idTransferencia) {
+    const signo = Math.sign(parseFloat(r.monto) || 0);
+    const parejo = base.records.find(x => x.id !== r.id && x.idTransferencia === r.idTransferencia && Math.sign(parseFloat(x.monto) || 0) === -signo)
+      || base.records.find(x => x.id !== r.id && x.idTransferencia === r.idTransferencia);
+    if (parejo) ids.push(parejo.id);
+  }
+  // ★ v3.0: el borrado va a una cola que insiste hasta que el Sheet confirme.
+  //   Antes, si la llamada fallaba, el registro reaparecía después.
+  const envio = base.borrar(ids);
+  recalc();
+  closeModal(); renderRecords(); renderDash();
+  showToast(ids.length === 2 ? 'Eliminando transferencia...' : 'Eliminando...', '');
+  envio.then(ok => showToast(ok ? (ids.length === 2 ? 'Transferencia eliminada ✓' : 'Eliminado ✓') : 'Quitado aquí — se quita del Sheet al recuperar conexión', ok ? 'success' : ''));
+}
 
-  if (isTransfer && parejo) {
-    const id1=r.id, id2=parejo.id;
-    deletedIds.add(id1); deletedIds.add(id2); quitarDeCola([id1, id2]); pendingIds.delete(id1); pendingIds.delete(id2);
-    [id1,id2].forEach(id=>{ const i=allRecords.findIndex(x=>x.id===id); if(i>=0) allRecords.splice(i,1); });
-    myRecords=allRecords.filter(x=>x.usuario===USUARIO);
-    localStorage.setItem('flujos_records_andrea',JSON.stringify(allRecords));
-    closeModal(); renderRecords(); renderDash();
-    showToast('Eliminando transferencia...','');
-    Promise.all([
-      fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'deleteRow',id:id1})}).then(x=>x.json()),
-      fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'deleteRow',id:id2})}).then(x=>x.json())
-    ]).then(()=>{ deletedIds.delete(id1); deletedIds.delete(id2); showToast('Transferencia eliminada ✓','success'); })
-      .catch(()=>showToast('Error al eliminar','error'));
+// ═══ ★ v3.0: TUS CUENTAS ═══════════════════════════════════════
+let cuentaEditando = null, tipoCuenta = 'EFECTIVO', cuentaDesdeForm = false;
+function abrirCuenta(nombre, desdeForm) {
+  if (!miaConectada()) { abrirConexion(); return; }
+  cuentaDesdeForm = !!desdeForm;
+  const c = nombre ? infoCarteraMia(nombre) : null;
+  cuentaEditando = c;
+  document.getElementById('cu-title').textContent = c ? 'Editar cuenta' : 'Nueva cuenta';
+  document.getElementById('cu-nombre').value = c ? c.cartera : '';
+  setTipoCuenta(c ? c.tipo : 'EFECTIVO');
+  const s = c ? saldoCarteraMia(c) : null;
+  const tdc = c && c.tipo === 'TARJETA DE CREDITO';
+  document.getElementById('cu-saldo').value = c ? String(Math.round((tdc ? -s : s) * 100) / 100) : '';
+  document.getElementById('cu-saldo-n').textContent = c
+    ? 'Si lo cambias, se ajusta el saldo de arranque; tus movimientos no se tocan.'
+    : 'Desde aquí la app suma y resta lo que captures en esta cuenta.';
+  document.getElementById('cu-corte').value = c && c.diaCorte ? c.diaCorte : '';
+  document.getElementById('cu-pago').value = c && c.diaPago ? c.diaPago : '';
+  document.getElementById('cu-arch-f').style.display = c ? 'block' : 'none';
+  document.getElementById('cu-arch').checked = !!(c && c.activa === false);
+  document.getElementById('cuenta-modal').classList.add('show');
+}
+function setTipoCuenta(t) {
+  tipoCuenta = t;
+  const tdc = t === 'TARJETA DE CREDITO';
+  document.getElementById('cu-t-ef').classList.toggle('active', !tdc);
+  document.getElementById('cu-t-tdc').classList.toggle('active', tdc);
+  document.getElementById('cu-saldo-l').textContent = tdc ? '¿Cuánto debes hoy?' : '¿Cuánto tiene hoy?';
+  document.getElementById('cu-tdc').style.display = tdc ? 'grid' : 'none';
+}
+function cerrarCuenta() { document.getElementById('cuenta-modal').classList.remove('show'); }
+function guardarCuenta() {
+  const nombre = nombreLimpio(document.getElementById('cu-nombre').value);
+  if (!nombre) return showToast('Ponle nombre a la cuenta', 'error');
+  if (CARTERAS.some(c => sinAcentos(c) === sinAcentos(nombre))) {
+    return showToast('Ese nombre ya lo usa una cartera de la casa. Prueba con ' + nombre + ' ANDREA', 'error');
+  }
+  const antes = cuentaEditando ? cuentaEditando.cartera : '';
+  if (carterasMia().some(c => c.cartera === nombre && c.cartera !== antes)) return showToast('Ya tienes una cuenta con ese nombre', 'error');
+  const tdc = tipoCuenta === 'TARJETA DE CREDITO';
+  const corte = parseInt(document.getElementById('cu-corte').value, 10);
+  const pago = parseInt(document.getElementById('cu-pago').value, 10);
+  if (tdc && !(corte >= 1 && corte <= 31)) return showToast('Pon el día de corte (1 a 31)', 'error');
+  if (tdc && !(pago >= 1 && pago <= 31)) return showToast('Pon el día límite de pago (1 a 31)', 'error');
+  const capturado = parseFloat(document.getElementById('cu-saldo').value) || 0;
+  const saldoHoy = tdc ? -capturado : capturado;
+  const movs = antes ? movimientosMia(antes) : 0;
+  const data = {
+    cartera: nombre, tipo: tipoCuenta,
+    saldoInicial: Math.round((saldoHoy - movs) * 100) / 100,
+    diaCorte: tdc ? corte : '', diaPago: tdc ? pago : '',
+    activa: !(cuentaEditando && document.getElementById('cu-arch').checked)
+  };
+  const payload = { data };
+  if (antes && antes !== nombre) {
+    payload.nombreAnterior = antes;
+    // Se renombra aquí de una vez; el Sheet hace lo mismo con lo que ya tiene.
+    const tocados = [];
+    mia.records.forEach(r => {
+      let t = false;
+      if (r.cartera === antes) { r.cartera = nombre; t = true; }
+      if (r.carteraDestino === antes) { r.carteraDestino = nombre; t = true; }
+      if (t) tocados.push(r);
+    });
+    mia.refrescarCola(tocados);
+    mia.guardar();
+  }
+  mia.encolarOp({ op: 'guardarCartera', payload });
+  cerrarCuenta();
+  if (cuentaDesdeForm) { selectedCartera = nombre; selectedCategoria = ''; selectedCarteraDest = ''; }
+  recalc();
+  renderChipsCartera(); renderChipsCarteraDest(); renderChipsCategoria();
+  renderDash();
+  mia.enviar().then(ok => { avisoEnvio(ok, antes ? 'Cuenta actualizada ✓' : 'Cuenta agregada ✓'); renderDash(); });
+}
+
+// ═══ ★ v3.0: CATEGORÍA NUEVA (solo para sus cuentas) ═══════════
+let catTipo = 'GASTO';
+function abrirCat(tipo) {
+  if (!miaConectada()) { abrirConexion(); return; }
+  catTipo = tipo;
+  document.getElementById('cat-title').textContent = tipo === 'INGRESO' ? 'Nueva categoría de ingreso' : 'Nueva categoría de gasto';
+  document.getElementById('cat-nombre').value = '';
+  document.getElementById('cat-modal').classList.add('show');
+  setTimeout(() => document.getElementById('cat-nombre').focus(), 150);
+}
+function cerrarCat() { document.getElementById('cat-modal').classList.remove('show'); }
+function guardarCat() {
+  const n = nombreLimpio(document.getElementById('cat-nombre').value);
+  if (!n) return showToast('Ponle nombre a la categoría', 'error');
+  const ya = categoriasPara(catTipo, selectedCartera, mia).includes(n);
+  if (!ya) mia.encolarOp({ op: 'guardarCategoria', payload: { tipo: catTipo, categoria: n } });
+  selectedCategoria = n;
+  cerrarCat();
+  renderChipsCategoria();
+  if (!ya) mia.enviar();
+}
+
+// ═══ ★ v3.0: CONECTAR SU SHEET ═════════════════════════════════
+function parsearEnlace(txt) {
+  const s = String(txt || '').trim();
+  const i = s.indexOf('conectar=');
+  if (i < 0) return null;
+  const p = new URLSearchParams(s.slice(i).replace(/#/g, '&'));
+  const url = String(p.get('conectar') || '').trim();
+  const k = String(p.get('k') || '').trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url) || !k) return null;
+  return { url, k };
+}
+function abrirConexion() {
+  const conf = confMia();
+  const ok = document.getElementById('conn-ok');
+  if (conf.url && mia.estado !== 'clave') {
+    ok.style.display = 'flex';
+    ok.textContent = '✓ Este dispositivo ya está conectado a tu Sheet';
+  } else ok.style.display = 'none';
+  document.getElementById('conn-desc').style.display = conf.url ? 'flex' : 'none';
+  document.getElementById('conn-desc').textContent = 'Desconectar';
+  desconectarArmado = false;
+  document.getElementById('conn-link').value = '';
+  document.getElementById('conn-modal').classList.add('show');
+}
+function cerrarConexion() { document.getElementById('conn-modal').classList.remove('show'); }
+function conectarDesdeModal() {
+  const conf = parsearEnlace(document.getElementById('conn-link').value);
+  if (!conf) return showToast('Ese enlace no se ve completo. Cópialo otra vez desde tu Sheet', 'error');
+  conectarMia(conf).then(ok => { if (ok) cerrarConexion(); });
+}
+function conectarMia(conf) {
+  showToast('Conectando con tu Sheet…', '');
+  return fetch(conf.url, { method: 'POST', body: JSON.stringify({ action: 'ping', clave: conf.k }) })
+    .then(r => r.json())
+    .then(resp => {
+      if (resp && resp.ok) {
+        const antes = confMia();
+        if (antes.url && antes.url !== conf.url) { mia.olvidar(); localStorage.removeItem('andrea_mia_carteras'); localStorage.removeItem('andrea_mia_categorias'); cargarConfigMia(); }
+        localStorage.setItem('andrea_mia_conf', JSON.stringify(conf));
+        mia.estado = 'ok';
+        if (!antes.url || antes.url !== conf.url) mia.cargar();
+        showToast('Conectada a tu Sheet ✓', 'success');
+        recalc(); renderDash();
+        syncBase(mia, true).then(() => programarFull(mia));
+        return true;
+      }
+      showToast(resp && resp.error === 'clave' ? 'La clave no coincide. Saca el enlace otra vez desde tu Sheet' : ((resp && resp.error) || 'No se pudo conectar'), 'error');
+      return false;
+    })
+    .catch(() => { showToast('No pude llegar a tu Sheet. Revisa la señal e intenta de nuevo', 'error'); return false; });
+}
+let desconectarArmado = false;
+function desconectarMia() {
+  const btn = document.getElementById('conn-desc');
+  if (!desconectarArmado) {
+    desconectarArmado = true;
+    const n = mia.pendientes();
+    btn.textContent = n ? 'Hay ' + n + ' sin subir. ¿Seguro?' : '¿Seguro? Toca otra vez';
     return;
   }
-
-  const id=r.id;
-  deletedIds.add(id); quitarDeCola([id]); pendingIds.delete(id);
-  allRecords.splice(idx,1);
-  myRecords=allRecords.filter(r=>r.usuario===USUARIO);
-  localStorage.setItem('flujos_records_andrea',JSON.stringify(allRecords));
-  closeModal(); renderRecords(); renderDash();
-  showToast('Eliminando...','');
-  fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'deleteRow',id})})
-    .then(r=>r.json())
-    .then(data=>{ if(data.ok){deletedIds.delete(id);showToast('Eliminado ✓','');} })
-    .catch(()=>showToast('Error al eliminar','error'));
+  mia.olvidar();
+  ['andrea_mia_conf', 'andrea_mia_carteras', 'andrea_mia_categorias'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  cargarConfigMia();
+  ambito = 'todo';
+  recalc(); cerrarConexion(); renderDash();
+  showToast('Este dispositivo ya no está conectado a tu Sheet', '');
+}
+// Enlace abierto directo (Safari o computadora): .../andrea#conectar=...&k=...
+function leerEnlaceDeLaURL() {
+  if (!location.hash || location.hash.indexOf('conectar=') < 0) return;
+  const conf = parsearEnlace(location.hash);
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (conf) conectarMia(conf);
+  else showToast('Ese enlace no se ve completo. Cópialo otra vez desde tu Sheet', 'error');
 }
 
 // ANDREA RANGO STATE
@@ -1085,20 +2014,20 @@ function getAndreaRango() {
     hasta = toLocalDate(dom);
     label = formatDate(desde) + ' — ' + formatDate(hasta);
   } else if (aRango === 'mes') {
-    desde = new Date(d.getFullYear(), d.getMonth(), 1).toISOString().split('T')[0];
-    hasta = new Date(d.getFullYear(), d.getMonth() + 1, 0).toISOString().split('T')[0];
+    desde = toLocalDate(new Date(d.getFullYear(), d.getMonth(), 1));
+    hasta = toLocalDate(new Date(d.getFullYear(), d.getMonth() + 1, 0));
     label = mFull[d.getMonth()] + ' ' + d.getFullYear();
   } else if (aRango === 'tri') {
     const q = Math.floor(d.getMonth() / 3);
-    desde = new Date(d.getFullYear(), q * 3, 1).toISOString().split('T')[0];
-    hasta = new Date(d.getFullYear(), q * 3 + 3, 0).toISOString().split('T')[0];
+    desde = toLocalDate(new Date(d.getFullYear(), q * 3, 1));
+    hasta = toLocalDate(new Date(d.getFullYear(), q * 3 + 3, 0));
     label = 'Q' + (q+1) + ' ' + d.getFullYear();
   } else if (aRango === 'ano') {
-    desde = new Date(d.getFullYear(), 0, 1).toISOString().split('T')[0];
-    hasta = new Date(d.getFullYear(), 11, 31).toISOString().split('T')[0];
+    desde = toLocalDate(new Date(d.getFullYear(), 0, 1));
+    hasta = toLocalDate(new Date(d.getFullYear(), 11, 31));
     label = 'Año ' + d.getFullYear();
   } else {
-    desde = document.getElementById('a-rng-desde')?.value || new Date(d.getFullYear(), d.getMonth(), 1).toISOString().split('T')[0];
+    desde = document.getElementById('a-rng-desde')?.value || toLocalDate(new Date(d.getFullYear(), d.getMonth(), 1));
     hasta = document.getElementById('a-rng-hasta')?.value || hoy();
     label = desde + ' — ' + hasta;
   }
@@ -1134,210 +2063,6 @@ function formatDate(str) {
   const d = new Date(str + 'T12:00:00');
   return d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
 }
-
-// ANDREA RANGO STATE
-
-const deletedIds = new Set();
-const pendingIds = new Set();
-let syncBusy = false;
-
-function parseSheetRow(r) {
-  return {
-    id:             String(r['ID'] || r['id'] || ''),
-    fecha:          formatSheetDate(r['FECHA OPERACIÓN'] || r['FECHA OPERACION'] || r['fecha'] || ''),
-    hora:           String(r['HORA'] || ''),
-    cartera:        String(r['CARTERA'] || r['cartera'] || ''),
-    tipo:           String(r['TIPO'] || r['tipo'] || ''),
-    categoria:      String(r['CATEGORIA'] || r['CATEGORÍA'] || r['categoria'] || ''),
-    monto:          parseFloat(r['MONTO'] || r['monto'] || 0),
-    fechaFlujo:     formatSheetDate(r['FECHA FLUJO'] || r['fechaFlujo'] || ''),
-    nota:           String(r['NOTA'] || r['nota'] || ''),
-    usuario:        String(r['USUARIO'] || r['usuario'] || ''),
-    carteraDestino: String(r['CARTERA DESTINO'] || r['carteraDestino'] || ''),
-    // ★ FIX: sin esto, tras cada sync las transferencias perdían el vínculo
-    //   entre sus dos mitades y editar una dejaba la otra intacta.
-    idTransferencia:    String(r['ID TRANSFERENCIA'] || r['idTransferencia'] || ''),
-    montoTransferencia: r['MONTO TRANSFERENCIA'] || r['montoTransferencia'] || '',
-  };
-}
-
-// ── Orden: día más reciente arriba y, dentro del día, lo más reciente
-//    arriba. Si falta HORA cae al id, que ordena cronológicamente solo.
-function ordenarRegistros(arr) {
-  return arr.sort(function(a, b) {
-    const f = String(b.fecha || '').localeCompare(String(a.fecha || ''));
-    if (f !== 0) return f;
-    const h = String(b.hora || '').localeCompare(String(a.hora || ''));
-    if (h !== 0) return h;
-    return String(b.id || '').localeCompare(String(a.id || ''));
-  });
-}
-
-// ── El backend v4 manda {cols, rows} en vez de un objeto por fila.
-function expandirCompacto(data) {
-  if (!data || !Array.isArray(data.rows)) return [];
-  if (!Array.isArray(data.cols) || !data.cols.length) return data.rows;
-  const cols = data.cols;
-  return data.rows.map(function(fila) {
-    const o = {};
-    for (var i = 0; i < cols.length; i++) o[cols[i]] = fila[i];
-    return o;
-  });
-}
-
-let ultimoSync = '';
-let totalServidor = null;
-let ultimoSyncOkMs = 0;
-
-function guardarEstadoSync() {
-  try {
-    localStorage.setItem('flujos_ultimo_sync_andrea', ultimoSync || '');
-    if (typeof totalServidor === 'number') localStorage.setItem('flujos_total_servidor_andrea', String(totalServidor));
-  } catch (e) {}
-}
-
-let indicadorActivo = false;
-function indicadorSync(estado) {
-  let el = document.getElementById('sync-pill');
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'sync-pill';
-    el.setAttribute('role', 'status');
-    el.setAttribute('aria-live', 'polite');
-    el.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);' +
-      'z-index:9999;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;font-family:inherit;' +
-      'background:rgba(30,32,40,.94);color:#e6e8ef;border:1px solid rgba(255,255,255,.08);' +
-      'box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .35s;opacity:0;pointer-events:none;white-space:nowrap;';
-    document.body.appendChild(el);
-  }
-  clearTimeout(el._t);
-  if (estado === 'actualizando') {
-    indicadorActivo = true; el.textContent = 'Actualizando\u2026'; el.style.opacity = '1';
-  } else if (estado === 'ok') {
-    if (!indicadorActivo) return;
-    indicadorActivo = false; const nCola = leerCola().length; el.textContent = nCola ? 'Conectado \u00b7 ' + nCola + ' por subir' : 'Al d\u00eda'; el.style.opacity = '1';
-    el._t = setTimeout(() => { el.style.opacity = '0'; }, 1800);
-  } else if (estado === 'error') {
-    if (!indicadorActivo) return;
-    indicadorActivo = false; el.textContent = 'Sin conexi\u00f3n: mostrando datos guardados'; el.style.opacity = '1';
-    el._t = setTimeout(() => { el.style.opacity = '0'; }, 4000);
-  }
-}
-
-// ★ v1.5: cola de subida. Todo lo que se captura entra aquí ANTES de mandarse,
-//   y solo sale cuando el servidor confirma que lo guardó. Vive en el celular,
-//   así que sobrevive aunque se cierre la app sin señal. Mandar algo dos veces
-//   no duplica: el servidor rechaza cualquier ID que ya tenga.
-const COLA_KEY = 'flujos_cola_andrea';
-let subiendoCola = false;
-function leerCola() { try { return JSON.parse(localStorage.getItem(COLA_KEY) || '[]'); } catch (e) { return []; } }
-function guardarCola(c) { try { localStorage.setItem(COLA_KEY, JSON.stringify(c)); } catch (e) {} pintarBadgeCola(); }
-function encolar(rows) {
-  const c = leerCola();
-  rows.forEach(r => { const i = c.findIndex(x => x.id === r.id); if (i >= 0) c[i] = Object.assign({}, r); else c.push(Object.assign({}, r)); });
-  guardarCola(c);
-}
-function quitarDeCola(ids) {
-  const c = leerCola(); if (!c.length) return;
-  const s = new Set(ids); const queda = c.filter(x => !s.has(x.id));
-  if (queda.length !== c.length) guardarCola(queda);
-}
-// Si se edita algo que todavía no sube, la cola se queda con la versión nueva
-function refrescarCola(rows) {
-  const c = leerCola(); if (!c.length) return;
-  let cambio = false;
-  rows.forEach(r => { const i = c.findIndex(x => x.id === r.id); if (i >= 0) { c[i] = Object.assign({}, r); cambio = true; } });
-  if (cambio) guardarCola(c);
-}
-function pintarBadgeCola() {
-  const el = document.getElementById('cola-badge'); if (!el) return;
-  const n = leerCola().length;
-  el.textContent = n ? '· ' + n + ' por subir' : '';
-}
-function subirCola() {
-  if (subiendoCola) return Promise.resolve();
-  const cola = leerCola(); if (!cola.length) return Promise.resolve();
-  subiendoCola = true;
-  return fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'addRows', rows: cola }) })
-    .then(r => r.json())
-    .then(resp => {
-      if (resp && resp.ok) {
-        quitarDeCola(cola.map(x => x.id));
-        showToast(cola.length === 1 ? 'Movimiento pendiente subido ✓' : cola.length + ' movimientos pendientes subidos ✓', 'success');
-      }
-    })
-    .catch(() => {})
-    .finally(() => { subiendoCola = false; });
-}
-
-function autoSync(showMsg) {
-  if (syncBusy) return;
-  syncBusy = true;
-  subirCola();
-  let okCiclo = false, reintentarCompleto = false;
-  // ★ v4: incremental — solo lo que cambió desde el último corte.
-  const usarIncremental = !!ultimoSync;
-  const url = APPS_SCRIPT_URL + '?v=2' + (usarIncremental ? '&desde=' + encodeURIComponent(ultimoSync) : '');
-  fetch(url)
-    .then(r => r.json())
-    .then(data => {
-      if (!data.ok) return;
-      okCiclo = true;
-      if (data.carteras && data.carteras.length) {
-        localStorage.setItem('flujos_carteras', JSON.stringify(data.carteras));
-      }
-      const incremental = data.modo === 'incremental';
-      const sheetRecs = expandirCompacto(data).map(parseSheetRow).filter(r => r.fecha && r.cartera && r.id);
-      quitarDeCola(sheetRecs.map(r => r.id));
-
-      if (incremental) {
-        if (sheetRecs.length === 0) {
-          const mios = allRecords.filter(r => !pendingIds.has(r.id)).length;
-          if (typeof data.total === 'number' && data.total !== mios) { ultimoSync = ''; okCiclo = false; reintentarCompleto = true; return; }
-          ultimoSync = data.servidor || ultimoSync;
-          return;
-        }
-        const nuevosIds = new Set(sheetRecs.map(r => r.id));
-        allRecords = [...sheetRecs, ...allRecords.filter(r => !nuevosIds.has(r.id))];
-        sheetRecs.forEach(r => pendingIds.delete(r.id));
-      } else {
-        const sheetIds = new Set(sheetRecs.map(r => r.id));
-        deletedIds.forEach(id => { if (!sheetIds.has(id)) deletedIds.delete(id); });
-        pendingIds.forEach(id => { if (sheetIds.has(id)) pendingIds.delete(id); });
-        const localPending = allRecords.filter(r => pendingIds.has(r.id));
-        const sheetFiltered = sheetRecs.filter(r => !deletedIds.has(r.id));
-        allRecords = [...localPending, ...sheetFiltered];
-      }
-      ultimoSync = data.servidor || ultimoSync;
-      if (typeof data.total === 'number') totalServidor = data.total;
-      ordenarRegistros(allRecords);
-      myRecords = allRecords.filter(r => r.usuario === USUARIO);
-      localStorage.setItem('flujos_records_andrea', JSON.stringify(allRecords));
-      renderDash();
-      const ap = document.querySelector('.page.active');
-      if (ap && ap.id === 'page-list') renderRecords();
-      if (showMsg) showToast(`${myRecords.length} registros ✓`, 'success');
-    })
-    .catch(() => { indicadorSync('error'); })
-    .finally(() => {
-      syncBusy = false;
-      if (okCiclo) { guardarEstadoSync(); ultimoSyncOkMs = Date.now(); indicadorSync('ok'); }
-      if (reintentarCompleto) autoSync(showMsg);
-    });
-}
-
-function startAutoRefresh() {
-  // ★ v4: 45s en vez de 10s. Con incremental el payload es diminuto, y
-  //   además sincroniza al volver a la app.
-  setInterval(() => autoSync(false), 45000);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) return;
-    if (Date.now() - ultimoSyncOkMs > 60000) indicadorSync('actualizando');
-    autoSync(false);
-  });
-  window.addEventListener('online', () => { indicadorSync('actualizando'); autoSync(false); });
-}
-
 // UTILS
 function generateId(){return Date.now().toString(36)+Math.random().toString(36).substr(2,5);}
 function hoy(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
